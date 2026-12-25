@@ -11,6 +11,9 @@ jobs:
         shell: cmd
       - run: dist\Pruebas.exe .
         shell: cmd
+      - run: Set-DisplayResolution -Width 1440 -Height 900 -Force
+        shell: powershell
+        continue-on-error: true
       - run: dist\Pruebas.exe --capturas capturas
         shell: cmd
         continue-on-error: true
