@@ -1,6 +1,6 @@
 using System; using System.Collections.Generic; using System.Drawing; using System.Drawing.Drawing2D; using System.IO; using System.Threading;
 using System.Threading.Tasks; using System.Windows.Forms; using System.Runtime.InteropServices; using System.Diagnostics;
-[assembly: System.Reflection.AssemblyTitle("Violeta")] [assembly: System.Reflection.AssemblyVersion("0.2.1.0")] [assembly: System.Reflection.AssemblyProduct("Violeta")]
+[assembly: System.Reflection.AssemblyTitle("Violeta")] [assembly: System.Reflection.AssemblyVersion("0.2.2.0")] [assembly: System.Reflection.AssemblyProduct("Violeta")]
 namespace Violeta {
 static class Programa {
   [DllImport("user32.dll")] static extern bool SetProcessDPIAware();
@@ -38,14 +38,14 @@ public class Ventana:Form {
   Lienzo lienzo; Img orig,res; ImagenDeCorel deCorel; Ajustes aj=new Ajustes(); System.Windows.Forms.Timer espera; int turno; Label info; ComboBox cTrama,cForma,cVer; TrackBar tTol,tComer,tLpi,tAng; CheckBox kBorrar,kReemp; Label lTol,lComer,lLpi,lAng,ayudaTrama; Panel pTrama; string nombre="diseno"; bool encajar; NumericUpDown nAncho; Panel pAncho; RadioButton rTex,rUv; bool procesando;
   public Ventana():this(null){}
   Ventana(Ventana v){ corel=v==null?new Corel():v.corel;
-    SuspendLayout(); Text="Violeta 0.2.1 · "+L.T("versión de prueba"); Font=new Font("Segoe UI",9.5f); BackColor=Claro; ClientSize=new Size(1120,740); MinimumSize=new Size(960,640); StartPosition=FormStartPosition.CenterScreen; AutoScaleDimensions=new SizeF(96,96); AutoScaleMode=AutoScaleMode.Dpi;
+    SuspendLayout(); Text="Violeta 0.2.2 · "+L.T("versión de prueba"); Font=new Font("Segoe UI",9.5f); BackColor=Claro; ClientSize=new Size(1120,740); MinimumSize=new Size(960,640); StartPosition=FormStartPosition.CenterScreen; AutoScaleDimensions=new SizeF(96,96); AutoScaleMode=AutoScaleMode.Dpi;
     try{ Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);}catch{}
     cont=new Panel{Dock=DockStyle.Fill,BackColor=Claro}; var izq=new Panel{Dock=DockStyle.Left,Width=214,BackColor=Osc}; Controls.Add(cont); Controls.Add(izq);
     var logo=new Label{Text="Violeta",ForeColor=Color.White,Font=new Font("Segoe UI",16,FontStyle.Bold),Dock=DockStyle.Top,Height=62,TextAlign=ContentAlignment.MiddleLeft,Padding=new Padding(14,0,0,0)};
-    var abajo=new Panel{Dock=DockStyle.Bottom,Height=172,BackColor=Osc}; estado=new Label{ForeColor=Color.FromArgb(205,198,225),Bounds=new Rectangle(14,2,190,52),Text=corel.Estado(),AutoEllipsis=true,Font=new Font("Segoe UI",8.5f)}; abajo.Controls.Add(estado);
+    var abajo=new Panel{Dock=DockStyle.Bottom,Height=194,BackColor=Osc}; estado=new Label{ForeColor=Color.FromArgb(205,198,225),Bounds=new Rectangle(14,2,190,52),Text=corel.Estado(),AutoEllipsis=true,Font=new Font("Segoe UI",8.5f)}; abajo.Controls.Add(estado);
     abajo.Controls.Add(Enlace("Conectar con Corel",14,56,()=>{ corel.Conectar(); })); var arriba=new CheckBox{Text=L.T("Siempre visible"),ForeColor=Color.White,Bounds=new Rectangle(14,80,180,24),FlatStyle=FlatStyle.Flat}; arriba.CheckedChanged+=(s,e)=>TopMost=arriba.Checked; abajo.Controls.Add(arriba);
     abajo.Controls.Add(Enlace("Acceso en el escritorio",14,106,Acceso)); abajo.Controls.Add(Enlace("Ver registro de errores",14,126,()=>{ Registro.Anotar("registro abierto"); Process.Start("notepad.exe","\""+Registro.Ruta+"\""); }));
-    abajo.Controls.Add(Enlace("English",14,146,CambiarIdioma));
+    abajo.Controls.Add(Enlace("Probar todo con Corel",14,146,ProbarTodo)); abajo.Controls.Add(Enlace("English",14,166,CambiarIdioma));
     var lista=new Panel{Dock=DockStyle.Fill,BackColor=Osc}; izq.Controls.Add(lista); izq.Controls.Add(abajo); izq.Controls.Add(logo);
     string[] t={"1  Nueva plancha","2  Preparar imagen","3  Vectorizar","4  Acomodar","5  Exportar","✓  Revisar un PDF"}; for(int i=0;i<t.Length;i++){ int k=i; var b=new Button{Text=L.T(t[i]),FlatStyle=FlatStyle.Flat,ForeColor=Color.White,BackColor=Osc,TextAlign=ContentAlignment.MiddleLeft,Bounds=new Rectangle(0,6+i*46,214,44),Padding=new Padding(12,0,0,0),Font=new Font("Segoe UI",10.5f),UseVisualStyleBackColor=false}; b.FlatAppearance.BorderSize=0; b.FlatAppearance.MouseOverBackColor=Color.FromArgb(62,52,92); b.Click+=(s,e)=>Ir(k); lista.Controls.Add(b); nav.Add(b); }
     pags.Add(PagPlancha()); pags.Add(PagImagen()); pags.Add(PagVector()); pags.Add(PagAcomodar()); pags.Add(PagExportar()); pags.Add(PagPdf()); foreach(var p in pags){ p.Dock=DockStyle.Fill; p.Visible=false; cont.Controls.Add(p); }
@@ -136,6 +136,8 @@ public class Ventana:Form {
   Label rPdf; Control PagPdf(){ var p=Col(); p.AllowDrop=true; rPdf=Txt("",640,false); rPdf.Font=new Font("Segoe UI",10.5f); p.DragEnter+=(s,e)=>{ if(e.Data.GetDataPresent(DataFormats.FileDrop))e.Effect=DragDropEffects.Copy; }; p.DragDrop+=(s,e)=>{ var f=(string[])e.Data.GetData(DataFormats.FileDrop); Hacer(()=>RevisarArchivo(f[0])); };
     p.Controls.AddRange(new Control[]{Tit("Revisar un PDF"),Txt("Controla cualquier PDF antes de mandarlo a imprimir: si admite transparencia y si hay imágenes con fondo blanco. No hace falta tener Corel abierto. También podés arrastrar el archivo acá.",640,true),Fila(Accion("Elegir PDF…",true,160,()=>{ using(var o=new OpenFileDialog{Filter="PDF|*.pdf"}) if(o.ShowDialog(this)==DialogResult.OK) RevisarArchivo(o.FileName); })),rPdf}); return p; }
   void RevisarArchivo(string f){ var i=RevisorPdf.Revisar(f); rPdf.Text=Path.GetFileName(f)+"\n\n"+Informe(i,false); rPdf.ForeColor=i.Mal?Color.FromArgb(170,30,30):Color.FromArgb(20,110,60); }
+  void ProbarTodo(){ if(MessageBox.Show(this,L.T("Voy a crear un archivo nuevo en Corel y probar ahí todos los pasos con un dibujo inventado. No toca tus otros archivos.\n\nEn el escritorio queda \"Violeta_prueba.pdf\"."),"Violeta",MessageBoxButtons.OKCancel,MessageBoxIcon.Information)!=DialogResult.OK) return;
+    var r=corel.Autoprueba(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory),"Violeta_prueba.pdf")); string t=string.Join("\n",r.ToArray()); MessageBox.Show(this,t+"\n\n"+L.T("El detalle quedó en \"Ver registro de errores\". El archivo de prueba podés cerrarlo sin guardar."),"Violeta",MessageBoxButtons.OK,r.Exists(x=>x.StartsWith("✖"))?MessageBoxIcon.Warning:MessageBoxIcon.Information); }
   void Acceso(){ dynamic sh=Activator.CreateInstance(Type.GetTypeFromProgID("WScript.Shell")); dynamic l=sh.CreateShortcut(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory),"Violeta.lnk")); l.TargetPath=Application.ExecutablePath; l.WorkingDirectory=Path.GetDirectoryName(Application.ExecutablePath); l.Save(); MessageBox.Show(this,L.T("Listo, quedó en el escritorio. No muevas la carpeta del programa."),"Violeta"); }
 }
 }

@@ -9,6 +9,10 @@ public class Corel {
   const int cdrMillimeter=3,cdrInch=1,cdrPNG=802,cdrSelection=2,cdrRGB=4,cdrBitmap=5,cdrGroup=7;
   public static object Item(object col,int i){ return col.GetType().InvokeMember("Item",BindingFlags.InvokeMethod|BindingFlags.GetProperty,null,col,new object[]{i}); }
   static void Probar(Action a){ try{a();}catch(Exception e){ Registro.Anotar("opcional: "+e.Message); } }
+  /// Prueba varias formas de pedir lo mismo: Corel rechaza algunas si falta un dato opcional.
+  static object Intentar(string que,params Func<object>[] formas){ Exception ult=null; for(int i=0;i<formas.Length;i++) try{ var r=formas[i](); if(i>0) Registro.Anotar(que+": funcionó la forma "+(i+1)); return r; }catch(Exception e){ ult=e; Registro.Anotar(que+", forma "+(i+1)+": "+e.Message); }
+    throw new Exception(que+": "+ult.Message,ult); }
+  static object Nada{get{ return new System.Runtime.InteropServices.DispatchWrapper(null); }}
   public bool Vivo(){ if(App==null)return false; try{ Convert.ToString(App.Version); return true; }catch{ App=null; return false; } }
   public void Conectar(){
     if(Vivo())return; var pr=Process.GetProcessesByName("CorelDRW"); 
@@ -50,20 +54,27 @@ public class Corel {
       if((int)s.Type==cdrBitmap){ dynamic q=s; Probar(()=>{ dpi=Math.Max(dpi,Math.Min(600,(double)q.Bitmap.ResolutionX)); }); } }
     double w=x2-x,h=y2-y; if(w/25.4*dpi*h/25.4*dpi>100e6) throw new AvisoException("Lo que seleccionaste es demasiado grande para procesarlo junto. Elegí un diseño solo.");
     string f=Path.Combine(Path.GetTempPath(),"dtf_"+Guid.NewGuid().ToString("N")+".png");
-    dynamic ex=d.ExportBitmap(f,cdrPNG,cdrSelection,cdrRGB,(int)Math.Round(w/25.4*dpi),(int)Math.Round(h/25.4*dpi),(int)dpi,(int)dpi,1,false,true); if(ex!=null) ex.Finish();
-    if(!File.Exists(f)) throw new Exception(L.T("Corel no entregó la imagen (no se creó el PNG).")); var im=Img.Abrir(f); im.Dpi=im.W/(w/25.4); Probar(()=>File.Delete(f));
+    ExportarSeleccion(d,f,(int)Math.Round(w/25.4*dpi),(int)Math.Round(h/25.4*dpi),(int)dpi); var im=Img.Abrir(f); im.Dpi=im.W/(w/25.4); Probar(()=>File.Delete(f));
     return new ImagenDeCorel{Imagen=im,X=x,Y=y,W=w,H=h,Original=(object)sel}; })); }
+  dynamic Importar(dynamic capa,string f){ int antes=(int)capa.Shapes.Count; Func<bool> entro=()=>(int)capa.Shapes.Count>antes;
+    Func<Action,Func<object>> forma=a=>()=>{ if(entro())return null; try{a();}catch{ if(!entro())throw; } if(!entro()) throw new Exception(L.T("Corel no importó la imagen.")); return null; };
+    Intentar("importar",forma(()=>{ dynamic o=App.CreateStructImportOptions(); dynamic i=capa.ImportEx(f,cdrPNG,o); i.Finish(); }),forma(()=>{ dynamic o=App.CreateStructImportOptions(); capa.Import(f,cdrPNG,o); }),
+      forma(()=>{ dynamic i=capa.ImportEx(f,cdrPNG,(dynamic)Nada); i.Finish(); }),forma(()=>capa.Import(f,cdrPNG,(dynamic)Nada)),forma(()=>capa.Import(f,cdrPNG)),forma(()=>capa.Import(f)));
+    dynamic sel=App.ActiveSelectionRange; return (int)sel.Count==1?Item((object)sel,1):Item((object)capa.Shapes,1); }
+  void ExportarSeleccion(dynamic d,string f,int px,int py,int dpi){ Action<object> fin=x=>{ if(x!=null)((dynamic)x).Finish(); if(!File.Exists(f)) throw new Exception(L.T("Corel no entregó la imagen (no se creó el PNG).")); };
+    Intentar("traer imagen",()=>{ fin((object)d.ExportBitmap(f,cdrPNG,cdrSelection,cdrRGB,px,py,dpi,dpi,1,false,true)); return null; },
+      ()=>{ dynamic o=App.CreateStructExportOptions(); o.ImageType=cdrRGB; o.SizeX=px; o.SizeY=py; o.ResolutionX=dpi; o.ResolutionY=dpi; o.AntiAliasingType=1; o.Transparent=true; o.Dithered=false; dynamic p=App.CreateStructPaletteOptions(); fin((object)d.ExportEx(f,cdrPNG,cdrSelection,o,p)); return null; },
+      ()=>{ fin((object)d.ExportBitmap(f,cdrPNG,cdrSelection,cdrRGB,px,py,dpi,dpi,1,false,true,true,false,0,(dynamic)Nada,(dynamic)Nada)); return null; }); }
   public void MandarImagen(Img m,ImagenDeCorel de,bool reemplazar){ var d=Doc();
     string dir=Path.Combine(Path.GetTempPath(),"Violeta"); Directory.CreateDirectory(dir); string f=Path.Combine(dir,"diseno_"+DateTime.Now.ToString("HHmmss")+".png"); m.GuardarPng(f);
-    EnMm<bool>("imagen preparada",d,(Func<bool>)(()=>{ dynamic pag=d.ActivePage; dynamic capa=CapaDeTrabajo(pag); capa.Activate(); capa.Import(f);
-      dynamic s=App.ActiveSelectionRange; if((int)s.Count==0) throw new Exception(L.T("Corel no importó la imagen.")); dynamic sh=Item((object)s,1);
+    EnMm<bool>("imagen preparada",d,(Func<bool>)(()=>{ dynamic pag=d.ActivePage; dynamic capa=CapaDeTrabajo(pag); capa.Activate(); dynamic sh=Importar(capa,f);
       if(de!=null){ sh.SetSize(de.W,de.H); sh.Move(de.X-(double)sh.LeftX,de.Y-(double)sh.BottomY); if(reemplazar) Probar(()=>((dynamic)de.Original).Delete()); }
       else { sh.SetSize(m.W/m.Dpi*25.4,m.H/m.Dpi*25.4); sh.Move((double)pag.CenterX-((double)sh.LeftX+(double)sh.RightX)/2,(double)pag.CenterY-((double)sh.BottomY+(double)sh.TopY)/2); } return true; })); }
 
   // ---- 3. Vectorizar ----
   public void Vectorizar(int tipo,int detalle,int colores,bool sacarFondo){ var d=Doc(); EnMm<bool>("vectorizar",d,(Func<bool>)(()=>{
     dynamic sel=App.ActiveSelectionRange; if((int)sel.Count!=1||(int)((dynamic)Item((object)sel,1)).Type!=cdrBitmap) throw new AvisoException("Seleccioná en Corel UNA sola imagen (foto, JPG o PNG) y volvé a tocar el botón.");
-    dynamic s=Item((object)sel,1); dynamic t=s.Bitmap.Trace(tipo); t.DetailLevelPercent=detalle; t.DeleteOriginalObject=false; t.RemoveBackground=sacarFondo; t.RemoveEntireBackColor=false; if(colores>0) Probar(()=>t.SetColorCount(colores)); t.Finish(); return true; })); }
+    dynamic s=Item((object)sel,1); dynamic t=Intentar("vectorizar",()=>(object)s.Bitmap.Trace(tipo),()=>(object)s.Bitmap.Trace(tipo,25,detalle),()=>(object)s.Bitmap.Trace(tipo,25,detalle,5,0,colores,false,sacarFondo,false)); t.DetailLevelPercent=detalle; t.DeleteOriginalObject=false; t.RemoveBackground=sacarFondo; t.RemoveEntireBackColor=false; if(colores>0) Probar(()=>t.SetColorCount(colores)); t.Finish(); return true; })); }
 
   // ---- 4. Acomodar ----
   public string Acomodar(bool todo,int copias,double sepMm,double margenMm,bool girar,bool ajustarLargo){ var d=Doc(); return EnMm<string>("acomodar",d,(Func<string>)(()=>{
@@ -81,6 +92,21 @@ public class Corel {
     return L.T("Listo: {0} piezas en {1:0.#} × {2:0.#} cm.",ps.Count,(double)pag.SizeWidth/10,nec/10)+(entra||ajustarLargo?"":L.T("\n\nOJO: no entra todo en el largo de la página. Marcá \"Ajustar el largo\" o sacá copias.")); })); }
 
   // ---- 5. Revisar y exportar ----
+  /// Recorre todos los pasos en un documento nuevo y dice cual anda y cual no.
+  public List<string> Autoprueba(string pdf){ Conectar(); var r=new List<string>(); int mal=0; 
+    Action<string,Func<string>> paso=(n,f)=>{ string e; try{ e=f(); }catch(Exception x){ while(x is TargetInvocationException&&x.InnerException!=null)x=x.InnerException; e=x.Message; Registro.Anotar("prueba "+n+": "+x); } if(e!=null)mal++; string l=(e==null?"✔ ":"✖ ")+L.T(n)+(e==null?"":": "+e); r.Add(l); Registro.Anotar("prueba "+l); };
+    Registro.Anotar("--- prueba completa, Corel "+Convert.ToString(App.Version)+", Violeta "+Assembly.GetExecutingAssembly().GetName().Version);
+    var im=new Img(600,400); for(int y=0;y<400;y++)for(int x=0;x<600;x++){ double a=(x-300)/290.0,b=(y-200)/190.0,q=a*a+b*b; im.P[y*600+x]=q>1?0:q>.6?unchecked((int)0xFF00CC44):unchecked((int)0xFF101010); } im.Dpi=300;
+    Func<dynamic> capa=()=>CapaDeTrabajo(App.ActiveDocument.ActivePage); Func<Func<string>,string> mm=f=>{ dynamic d=App.ActiveDocument; return EnMm<string>("revisar",d,f); };
+    paso("Crear la plancha violeta",()=>{ NuevaPlancha(57,100); return BuscarVioleta(App.ActiveDocument.ActivePage)==null?"-":null; });
+    paso("Mandar una imagen a Corel",()=>{ MandarImagen(im,null,false); return mm(()=>{ dynamic s=Item((object)capa().Shapes,1); double w=(double)s.SizeWidth; return Math.Abs(w-50.8)>.5?L.T("quedó de {0:0.0} mm y tenía que ser de {1:0.0}",w,50.8):null; }); });
+    paso("Traer una imagen de Corel",()=>{ dynamic s=Item((object)capa().Shapes,1); s.CreateSelection(); var t=TraerSeleccion(); int k=t.Imagen.P[0]; if((uint)k>>24>10) return L.T("llegó sin transparencia"); return Math.Abs(t.W-50.8)>.5?L.T("quedó de {0:0.0} mm y tenía que ser de {1:0.0}",t.W,50.8):null; });
+    paso("Reemplazar la original",()=>{ double x0=0; mm(()=>{ x0=(double)((dynamic)Item((object)capa().Shapes,1)).LeftX; return null; }); dynamic s=Item((object)capa().Shapes,1); s.CreateSelection(); var t=TraerSeleccion(); MandarImagen(t.Imagen,t,true); return mm(()=>{ if((int)capa().Shapes.Count!=1) return L.T("quedaron {0} en vez de {1}",(int)capa().Shapes.Count,1); double x1=(double)((dynamic)Item((object)capa().Shapes,1)).LeftX; return Math.Abs(x1-x0)>.5?L.T("quedó corrida {0:0.0} mm",x1-x0):null; }); });
+    paso("Repetir y acomodar",()=>{ dynamic s=Item((object)capa().Shapes,1); s.CreateSelection(); Acomodar(false,12,10,5,true,true); int n=(int)capa().Shapes.Count; return n!=12?L.T("quedaron {0} en vez de {1}",n,12):null; });
+    paso("Vectorizar",()=>{ int n=(int)capa().Shapes.Count; dynamic s=Item((object)capa().Shapes,1); s.CreateSelection(); Vectorizar(2,60,0,true); return (int)capa().Shapes.Count<=n?L.T("no apareció el vector"):null; });
+    paso("Revisar la plancha",()=>{ var l=RevisarPlancha(150); foreach(var x in l) Registro.Anotar("   "+x); return l.Count==0?"-":null; });
+    paso("Exportar el PDF",()=>{ var i=ExportarPdf(pdf,false); return i.Mal?"PDF "+i.Version+" "+i.NormaX+" · "+i.ConRecuadroBlanco:null; });
+    r.Insert(0,mal==0?L.T("Todo funcionó."):L.T("Fallaron {0} de {1} pasos.",mal,r.Count)); return r; }
   void Bitmaps(dynamic s,List<dynamic> l){ int t=(int)s.Type; if(t==cdrBitmap) l.Add(s); if(t==cdrGroup) foreach(dynamic k in Lista(s.Shapes)) Bitmaps(k,l); 
     dynamic pc=null; try{ pc=s.PowerClip; }catch{} if(pc!=null) try{ foreach(dynamic k in Lista(pc.Shapes)) Bitmaps(k,l); }catch{} }
   public List<string> RevisarPlancha(int minDpi){ var d=Doc(); return EnMm<List<string>>("revisar",d,(Func<List<string>>)(()=>{ var r=new List<string>(); dynamic pag=d.ActivePage; double x=(double)pag.LeftX,x2=(double)pag.RightX,y=(double)pag.BottomY,y2=(double)pag.TopY; int n=0,fuera=0,opacas=0,pocos=0; double peor=1e9; 

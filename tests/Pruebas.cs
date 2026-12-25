@@ -14,7 +14,7 @@ class Pruebas {
   static void OK(bool b,string s){ Console.WriteLine((b?"OK   ":"MAL  ")+s); if(!b)Environment.ExitCode=1; }
   static double Negro(Img m,int x0,int y0,int x1,int y1){ int n=0,t=0; for(int y=y0;y<y1;y++)for(int x=x0;x<x1;x++){t++; if((uint)m.P[y*m.W+x]>>24>200)n++;} return 100.0*n/t; }
   [STAThread] static void Main(string[] a){ Console.OutputEncoding=Encoding.UTF8; string dir=a.Length>0?a[0]:"."; if(a.Length>1){ Muestras.Logo().GuardarPng(a[1]); }
-    L.Ingles=false; Imagen(); Pdfs(); AcomodoAlAzar(); FlujoCorel(); Idiomas(dir); Console.WriteLine(Environment.ExitCode==0?"\nTODO BIEN":"\nHAY ERRORES"); }
+    L.Ingles=false; Imagen(); Pdfs(); AcomodoAlAzar(); FlujoCorel(); PruebaCompleta(); Idiomas(dir); Console.WriteLine(Environment.ExitCode==0?"\nTODO BIEN":"\nHAY ERRORES"); }
   static void Imagen(){ var m=Muestras.Logo(); var r=Proceso.Aplicar(m,new Ajustes{FondoAuto=true}); OK((uint)r.P[5]>>24==0,"borra el fondo de afuera"); OK(Negro(r,2,250,60,350)>99,"conserva el negro de adentro aunque toque el borde de la foto");
     r=Proceso.Aplicar(m,new Ajustes{FondoAuto=true,Clics=new List<Point>{new Point(395,185)}}); OK((uint)r.P[185*r.W+395]>>24==0&&Negro(r,2,250,60,350)>99,"borra un hueco tocándolo");
     foreach(FormaPunto fp in Enum.GetValues(typeof(FormaPunto))){ var g=new Img(600,600); for(int i=0;i<g.P.Length;i++)g.P[i]=(int)(77u<<24); double t=100-Proceso.PorcentajeTransparente(Proceso.Aplicar(g,new Ajustes{Modo=ModoTrama.SoloTransparencias,Forma=fp})); OK(Math.Abs(t-30.2)<1.5,"semitono "+fp+": pedido 30.2%, sale "+t.ToString("0.0")+"%"); }
@@ -32,7 +32,7 @@ var a=new MApp();var c=new Corel{App=a};
  var w=p.Layers.L.First(l=>l.Name!=Corel.CAPA);d.Unit=3;var s1=w.Add(0,0,290,216,5);var s2=w.Add(50,50,90,67,5);
  a.ActiveSelectionRange=new Rng();a.ActiveSelectionRange.L.Add(s1);var im=c.TraerSeleccion();OK(Math.Abs(im.Imagen.Dpi-300)<1,"trae a 300 dpi");
  c.MandarImagen(im.Imagen,im,true);d.Unit=3;OK(!w.Shapes.L.Contains(s1)&&w.Shapes.Count==2&&Math.Abs(w.Shapes.L[1].LeftX)<.01&&Math.Abs(w.Shapes.L[1].SizeWidth-290)<.01,"reemplaza en el mismo lugar y tamaño");
- c.Vectorizar(2,60,8,true);
+ c.Vectorizar(2,60,8,true);OK(w.Shapes.Count==3,"vectoriza");w.Shapes.L.RemoveAt(2);
  a.ActiveSelectionRange=new Rng();a.ActiveSelectionRange.L.Add(s2);Console.WriteLine("  "+c.Acomodar(false,8,10,5,true,false));OK(w.Shapes.Count==9,"8 copias");
  Console.WriteLine("  "+c.Acomodar(true,1,10,5,true,true).Replace("\n"," "));d.Unit=3;OK(w.Shapes.L.All(s=>s.LeftX>=p.LeftX+4.9&&s.RightX<=p.RightX-4.9&&s.TopY<=p.TopY-4.9&&s.BottomY>=p.BottomY+4.9),"todo adentro de la hoja");
  bool so=false;foreach(var x in w.Shapes.L)foreach(var y in w.Shapes.L)if(x!=y&&x.LeftX<y.RightX+9.9&&y.LeftX<x.RightX+9.9&&x.BottomY<y.TopY+9.9&&y.BottomY<x.TopY+9.9)so=true;OK(!so,"sin superponerse, 1 cm de separación");
@@ -40,7 +40,8 @@ var a=new MApp();var c=new Corel{App=a};
  foreach(var l in c.RevisarPlancha(150))Console.WriteLine("  "+l);
  var i=c.ExportarPdf(Path.Combine(Path.GetTempPath(),"violeta_ex.pdf"),false);OK(d.violetasAlExportar==0&&v.Shapes.Count==1&&d.PDFSettings.pdfVersion==9&&d.PDFSettings.ColorMode==0&&!i.Mal,"exporta sin violeta, PDF 1.7, RGB, y lo repone");
  OK(d.g==0&&d.Unit==3,"grupos cerrados y unidad repuesta"); a.ActiveSelectionRange=new Rng(); try{c.TraerSeleccion();OK(false,"");}catch(Exception e){OK(e is AvisoException,"avisa si no hay selección");}}
-  static IEnumerable<string> Textos(string src){ foreach(var f in Directory.GetFiles(src,"*.cs")) if(!f.EndsWith("Idioma.cs")) foreach(Match m in Regex.Matches(File.ReadAllText(f,Encoding.UTF8),@"\b(?:T|AvisoException|Txt|Tit|Sub|Etq|Accion|Enlace)\(""((?:[^""\\]|\\.)+)""")) yield return m.Groups[1].Value.Replace("\\n","\n").Replace("\\\"","\""); }
+  static void PruebaCompleta(){ foreach(bool e in new[]{false,true}){ MApp.Estricto=e; var c=new Corel{App=new MApp()}; var r=c.Autoprueba(Path.Combine(Path.GetTempPath(),"violeta_ex.pdf")); OK(r.Count==9&&!r.Exists(x=>x.StartsWith("✖")),"botón de prueba completa"+(e?" con Corel estricto":"")+": "+r[0]); foreach(var x in r)if(x.StartsWith("✖"))Console.WriteLine("     "+x); } MApp.Estricto=false; }
+  static IEnumerable<string> Textos(string src){ foreach(var f in Directory.GetFiles(src,"*.cs")) if(!f.EndsWith("Idioma.cs")) foreach(Match m in Regex.Matches(File.ReadAllText(f,Encoding.UTF8),@"\b(?:T|AvisoException|Txt|Tit|Sub|Etq|Accion|Enlace|paso)\(""((?:[^""\\]|\\.)+)""")) yield return m.Groups[1].Value.Replace("\\n","\n").Replace("\\\"","\""); }
   static void Idiomas(string dir){ var t=Textos(Path.Combine(dir,"src")).Distinct().ToList(); var falta=t.Where(x=>!L.Tiene(x)).ToList(); OK(t.Count>80&&falta.Count==0,t.Count+" textos del código con traducción"); foreach(var x in falta)Console.WriteLine("     falta: "+x);
     L.Ingles=true; L.Faltan.Clear(); using(var v=new Ventana()){ v.CreateControl(); } RevisorPdf.Revisar(Guardar()); Ventana.Informe(Leer(Muestras.Pdf("1.3",true,false)),false); Ventana.Informe(Leer(Muestras.Pdf("1.7",false,true)),false); OK(L.Faltan.Count==0,"la ventana en inglés no tiene textos sin traducir"); foreach(var x in L.Faltan)Console.WriteLine("     falta: "+x); L.Ingles=false; }
   static string Guardar(){ string f=Path.Combine(Path.GetTempPath(),"violeta_u.pdf"); File.WriteAllBytes(f,Muestras.Pdf("1.7",false,true)); return f; }

@@ -1,4 +1,4 @@
-﻿VIOLETA 0.2.1 - versión de prueba
+﻿VIOLETA 0.2.2 - versión de prueba
 
 QUÉ NECESITÁS
 - Windows 10 u 11.
@@ -13,6 +13,10 @@ INSTALAR
 4. Abajo a la izquierda podés crear un acceso en el escritorio.
 5. Ahí mismo se cambia el idioma (English / Español).
 Para desinstalarlo, borrá la carpeta.
+
+PRUEBA RÁPIDA
+Abrí Corel y tocá "Probar todo con Corel", abajo a la izquierda. Prueba todos los pasos en un
+archivo nuevo y te dice cuáles andan.
 
 PRIMERA PRUEBA (con una COPIA de un archivo, no con un trabajo real)
 1. Abrí CorelDRAW normal, no como administrador.

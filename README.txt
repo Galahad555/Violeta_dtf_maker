@@ -1,4 +1,4 @@
-﻿VIOLETA 0.2.1 - test version
+﻿VIOLETA 0.2.2 - test version
 
 WHAT YOU NEED
 - Windows 10 or 11.
@@ -13,6 +13,10 @@ INSTALL
 4. At the bottom left you can create a desktop shortcut.
 5. You can also switch languages there (English / Español).
 To uninstall, delete the folder.
+
+QUICK TEST
+Open Corel and click "Test everything with Corel" at the bottom left. It runs every step in a
+new file and tells you which ones work.
 
 FIRST TEST (use a COPY of a file, not a real job)
 1. Open CorelDRAW normally, not as administrator.

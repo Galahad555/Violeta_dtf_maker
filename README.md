@@ -6,7 +6,7 @@ Programa para Windows que ayuda a preparar planchas de **DTF textil** con CorelD
 
 ![Violeta](docs/pantalla-es.png)
 
-> **Versión de prueba (0.2.1).** La parte que maneja CorelDRAW se probó con un Corel simulado, y ya se conectó a CorelDRAW 2026, pero falta probar cada paso. Probalo primero con una copia de tu archivo.
+> **Versión de prueba (0.2.2).** La parte que maneja CorelDRAW se probó con un Corel simulado, y ya se conectó a CorelDRAW 2026, pero falta probar cada paso. Probalo primero con una copia de tu archivo.
 
 ## Qué hace
 
