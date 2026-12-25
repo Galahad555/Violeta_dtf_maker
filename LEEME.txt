@@ -1,4 +1,4 @@
-﻿VIOLETA 0.3 - versión de prueba
+﻿VIOLETA 0.4 - versión de prueba
 
 QUÉ NECESITÁS
 - Windows 10 u 11.
@@ -32,6 +32,15 @@ VARIAS IMÁGENES A LA VEZ
 2. Dejá bien una y tocá "Usar estos ajustes en todas".
 3. Revisalas tocando las miniaturas. El ancho se elige en cada una.
 4. "Mandar todas" las pone en Corel debajo de lo que ya haya. El tilde verde marca las que ya están.
+
+TPU O VINILO CON CORTE DE CONTORNO
+Sirve para material que se imprime y después se corta. El logo va impreso entero, con degradé y todo.
+1. En el paso 2, quitá el fondo y marcá "Agregar línea de corte".
+2. La línea fucsia es por donde va a cortar. Si sale en muchas piezas, subí "Unir partes separadas".
+3. "Mandar a Corel": el logo y su línea quedan agrupados. No los desagrupes.
+4. En el paso 5 salen dos PDF de la misma medida: uno para imprimir y otro, "_corte", para el plotter.
+5. Antes de cortar todo, pedile al taller una prueba. Preguntá si necesita marcas de registro o el corte espejado.
+"Guardar PNG" también guarda la línea en un SVG con la misma medida.
 
 SI ALGO FALLA
 Tocá "Ver registro de errores", copiá el texto y pasámelo junto con qué botón tocaste.

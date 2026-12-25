@@ -1,4 +1,4 @@
-﻿VIOLETA 0.3 - test version
+﻿VIOLETA 0.4 - test version
 
 WHAT YOU NEED
 - Windows 10 or 11.
@@ -32,6 +32,15 @@ SEVERAL IMAGES AT ONCE
 2. Get one right and click "Use these settings for all".
 3. Check each one by clicking its thumbnail. The width is set per image.
 4. "Send all" places them in Corel below what is already there. A green tick marks the ones already sent.
+
+TPU OR VINYL WITH CONTOUR CUTTING
+For material that is printed first and then cut. The logo is printed whole, gradients included.
+1. In step 2, remove the background and tick "Add a cut line".
+2. The magenta line is where it will cut. If it comes out in many pieces, raise "Join parts".
+3. "Send to Corel": the logo and its line are grouped. Don't ungroup them.
+4. Step 5 creates two PDFs of the same size: one to print and one, "_cut", for the plotter.
+5. Before cutting everything, ask the shop for a test. Ask if they need registration marks or a mirrored cut.
+"Save PNG" also saves the line as an SVG of the same size.
 
 IF SOMETHING FAILS
 Click "View error log", copy the text and send it along with the button you clicked.

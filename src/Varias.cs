@@ -5,7 +5,7 @@ public class ItemImagen {
   public string Nombre="diseno",Ruta; public Img Mem; public ImagenDeCorel DeCorel; public Ajustes Aj=new Ajustes(); public double AnchoCm=20; public Bitmap Mini; public string Enviada;
   public Img Cargar(){ var m=Mem; if(m==null){ m=Img.Abrir(Ruta); } if(DeCorel==null) m.Dpi=m.W/(AnchoCm/2.54); return m; }
   /// Cambia si se toca cualquier ajuste: sirve para saber si lo que esta en Corel sigue al dia.
-  public string Clave(){ return string.Join("|",new object[]{Aj.FondoAuto,Aj.Tolerancia,Aj.ComerBorde,Aj.Modo,Aj.Lpi,Aj.Angulo,Aj.Forma,AnchoCm,string.Join(";",Aj.Clics.Select(c=>c.X+","+c.Y).ToArray())}); }
+  public string Clave(){ return string.Join("|",new object[]{Aj.FondoAuto,Aj.Tolerancia,Aj.ComerBorde,Aj.Modo,Aj.Lpi,Aj.Angulo,Aj.Forma,AnchoCm,Aj.Corte?"corte "+Aj.CorteSep+" "+Aj.CorteUnir+" "+Aj.CorteMancha+" "+Aj.CorteHuecos:"",string.Join(";",Aj.Clics.Select(c=>c.X+","+c.Y).ToArray())}); }
   public bool YaEnviada{get{return Enviada!=null&&Enviada==Clave();}}
   public static ItemImagen DesdeArchivo(string f,Ajustes a){ var m=Img.Abrir(f); using(var b=m.ABitmap()) return new ItemImagen{Nombre=Path.GetFileNameWithoutExtension(f),Ruta=f,Aj=a,AnchoCm=Math.Max(1,Math.Min(300,Math.Round(m.W/m.Dpi*2.54,1))),Mini=Miniatura(b)}; }
   public static Bitmap Miniatura(Bitmap b){ float f=Math.Min(1f,150f/Math.Max(b.Width,b.Height)); var r=new Bitmap(Math.Max(1,(int)(b.Width*f)),Math.Max(1,(int)(b.Height*f))); using(var g=Graphics.FromImage(r)){ g.InterpolationMode=InterpolationMode.HighQualityBicubic; g.DrawImage(b,new Rectangle(0,0,r.Width,r.Height)); } return r; }

@@ -6,15 +6,16 @@ Programa para Windows que ayuda a preparar planchas de **DTF textil** con CorelD
 
 ![Violeta](docs/pantalla-es.png)
 
-> **Versión de prueba (0.3).** La parte que maneja CorelDRAW se probó con un Corel simulado, y ya se conectó a CorelDRAW 2026, pero falta probar cada paso. Probalo primero con una copia de tu archivo.
+> **Versión de prueba (0.4).** La parte que maneja CorelDRAW se probó con un Corel simulado, y ya se conectó a CorelDRAW 2026, pero falta probar cada paso. Probalo primero con una copia de tu archivo.
 
 ## Qué hace
 
 1. **Nueva plancha:** crea la hoja en Corel con un fondo violeta que no sale en el PDF.
 2. **Preparar imagen:** quita el fondo sin borrar ese mismo color adentro del logo, y hace semitonos para telas oscuras o claras. Se pueden cargar varios archivos o una carpeta, usar los mismos ajustes en todos y mandarlos juntos.
+   También agrega el **contorno de corte** para TPU o vinilo imprimible: el logo va impreso entero y el plotter corta solo el borde.
 3. **Vectorizar:** usa PowerTRACE con opciones simples.
 4. **Acomodar:** repite diseños y los ubica para gastar menos largo.
-5. **Exportar:** revisa la plancha y saca un PDF 1.7, que admite transparencia.
+5. **Exportar:** revisa la plancha y saca un PDF 1.7, que admite transparencia. Si hay contornos, los saca en un PDF de corte aparte.
 6. **Revisar un PDF:** avisa si el formato no admite transparencia o si hay imágenes con recuadro blanco. Funciona sin Corel.
 
 El programa no usa internet. Se cambia de idioma abajo a la izquierda.
@@ -35,6 +36,7 @@ Pruebas: `dist\Pruebas.exe .`
 |---|---|
 | `src/Imagen.cs` | Quitar fondo y semitonos |
 | `src/Varias.cs` | Lista de imágenes y miniaturas |
+| `src/Corte.cs` | Contorno de corte |
 | `src/Corel.cs` | Todo lo que se habla con CorelDRAW |
 | `src/Acomodo.cs` | Ubicar los diseños en la plancha |
 | `src/Pdf.cs` | Revisor de PDF |
@@ -47,6 +49,7 @@ Pruebas: `dist\Pruebas.exe .`
 - [ ] Probar todos los pasos con CorelDRAW real
 - [ ] Abrirlo con un botón desde Corel
 - [ ] Guardar ajustes por taller
+- [ ] Marcas de registro para plotter
 - [ ] Capas de blanco y barniz para DTF UV
 
 Proyecto independiente, sin relación con Corel. CorelDRAW y PowerTRACE son marcas de sus dueños.

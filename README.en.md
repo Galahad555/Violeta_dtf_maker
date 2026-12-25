@@ -6,15 +6,16 @@ A Windows program that helps prepare **textile DTF** gang sheets with CorelDRAW,
 
 ![Violeta](docs/screenshot-en.png)
 
-> **Test version (0.3).** The part that drives CorelDRAW was tested against a simulated Corel and has connected to CorelDRAW 2026, but each step still needs real testing. Try it on a copy of your file first.
+> **Test version (0.4).** The part that drives CorelDRAW was tested against a simulated Corel and has connected to CorelDRAW 2026, but each step still needs real testing. Try it on a copy of your file first.
 
 ## What it does
 
 1. **New sheet:** creates the Corel page with a violet background that isn't exported.
 2. **Prepare image:** removes the background without erasing the same color inside the logo, and makes halftones for dark or light fabric. You can load several files or a folder, use the same settings for all and send them together.
+   It can also add a **cut outline** for printable TPU or vinyl: the logo is printed whole and the plotter only cuts the edge.
 3. **Vectorize:** runs PowerTRACE with simple options.
 4. **Arrange:** repeats designs and places them to use less length.
-5. **Export:** checks the sheet and exports a PDF 1.7, which supports transparency.
+5. **Export:** checks the sheet and exports a PDF 1.7, which supports transparency. If there are outlines, they go in a separate cut PDF.
 6. **Check a PDF:** warns if the format doesn't support transparency or if images have a white box. Works without Corel.
 
 The program doesn't use the internet. Switch languages at the bottom left.
@@ -38,6 +39,7 @@ Texts live in `src/Idioma.cs`, keyed by the Spanish string. The tests fail if an
 - [ ] Test every step with a real CorelDRAW
 - [ ] Open it from a button inside Corel
 - [ ] Per-shop settings
+- [ ] Registration marks for plotters
 - [ ] White and varnish layers for UV DTF
 
 Independent project, not affiliated with Corel. CorelDRAW and PowerTRACE are trademarks of their owners.

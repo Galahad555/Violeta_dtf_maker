@@ -7,6 +7,7 @@ public class Ajustes {
   public bool FondoAuto; public int Tolerancia=40; public int ComerBorde=1;
   public List<Point> Clics=new List<Point>();
   public ModoTrama Modo=ModoTrama.Nada; public double Lpi=35, Angulo=22.5; public FormaPunto Forma=FormaPunto.Redondo;
+  public bool Corte,CorteHuecos; public double CorteSep=1,CorteUnir=3,CorteMancha=2; // mm
   public Ajustes Copia(){ var a=(Ajustes)MemberwiseClone(); a.Clics=new List<Point>(Clics); return a; }
 }
 /// Imagen en memoria: un entero ARGB por pixel.
