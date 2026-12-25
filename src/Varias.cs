@@ -2,8 +2,11 @@ using System; using System.Collections.Generic; using System.Drawing; using Syst
 namespace Violeta {
 /// Una imagen de la lista, con sus propios ajustes. Los archivos se vuelven a leer cuando hacen falta, para no llenar la memoria.
 public class ItemImagen {
-  public string Nombre="diseno",Ruta; public Img Mem; public ImagenDeCorel DeCorel; public Ajustes Aj=new Ajustes(); public double AnchoCm=20; public Bitmap Mini; public string Enviada;
-  public Img Cargar(){ var m=Mem; if(m==null){ m=Img.Abrir(Ruta); } if(DeCorel==null) m.Dpi=m.W/(AnchoCm/2.54); return m; }
+  public string Nombre="diseno",Ruta; public Img Mem; public ImagenDeCorel DeCorel; public Ajustes Aj=new Ajustes(); public double AnchoCm=20; /* medida impresa */ public bool MedidaOk; public Bitmap Mini; public string Enviada;
+  public Img Cargar(){ var m=Mem; if(m==null){ m=Img.Abrir(Ruta); } m.Dpi=m.W/(AnchoCm/2.54); return m; }
+  /// El punto y la linea de corte se calculan para una medida impresa: si nadie la confirmo, hay que preguntar.
+  public bool FaltaMedida{get{return !MedidaOk&&(Aj.Corte||Aj.Modo>=ModoTrama.SoloTransparencias);}}
+  public double Lpi{get{return Aj.Modo>=ModoTrama.SoloTransparencias?Aj.Lpi:0;}}
   /// Cambia si se toca cualquier ajuste: sirve para saber si lo que esta en Corel sigue al dia.
   public string Clave(){ return string.Join("|",new object[]{Aj.FondoAuto,Aj.Tolerancia,Aj.ComerBorde,Aj.Modo,Aj.Lpi,Aj.Angulo,Aj.Forma,AnchoCm,Aj.Corte?"corte "+Aj.CorteSep+" "+Aj.CorteUnir+" "+Aj.CorteMancha+" "+Aj.CorteHuecos:"",string.Join(";",Aj.Clics.Select(c=>c.X+","+c.Y).ToArray())}); }
   public bool YaEnviada{get{return Enviada!=null&&Enviada==Clave();}}

@@ -76,11 +76,17 @@ public class Corel {
     Intentar("traer imagen",()=>{ fin((object)d.ExportBitmap(f,cdrPNG,cdrSelection,cdrRGB,px,py,dpi,dpi,1,false,true)); return null; },
       ()=>{ dynamic o=App.CreateStructExportOptions(); o.ImageType=cdrRGB; o.SizeX=px; o.SizeY=py; o.ResolutionX=dpi; o.ResolutionY=dpi; o.AntiAliasingType=1; o.Transparent=true; o.Dithered=false; dynamic p=App.CreateStructPaletteOptions(); fin((object)d.ExportEx(f,cdrPNG,cdrSelection,o,p)); return null; },
       ()=>{ fin((object)d.ExportBitmap(f,cdrPNG,cdrSelection,cdrRGB,px,py,dpi,dpi,1,false,true,true,false,0,(dynamic)Nada,(dynamic)Nada)); return null; }); }
-  public object MandarImagen(Img m,ImagenDeCorel de,bool reemplazar,string nombre=null,Contorno corte=null){ var d=Doc();
+  public object MandarImagen(Img m,ImagenDeCorel de,bool reemplazar,string nombre=null,Contorno corte=null,double lpi=0){ var d=Doc(); double fw=m.W/m.Dpi*25.4,fh=m.H/m.Dpi*25.4; if(de!=null&&Math.Abs(fw-de.W)<.3){ fw=de.W; fh=de.H; }
     string dir=Path.Combine(Path.GetTempPath(),"Violeta"); Directory.CreateDirectory(dir); string f=Path.Combine(dir,"diseno_"+Guid.NewGuid().ToString("N").Substring(0,12)+".png"); m.GuardarPng(f);
-    return EnMm<object>("imagen preparada",d,(Func<object>)(()=>{ dynamic pag=d.ActivePage; dynamic capa=CapaDeTrabajo(pag); capa.Activate(); dynamic sh=Importar(capa,f); if(nombre!=null) Probar(()=>{sh.Name=nombre;});
-      if(de!=null){ sh.SetSize(de.W,de.H); sh.Move(de.X-(double)sh.LeftX,de.Y-(double)sh.BottomY); if(reemplazar) Probar(()=>((dynamic)de.Original).Delete()); }
-      else { sh.SetSize(m.W/m.Dpi*25.4,m.H/m.Dpi*25.4); sh.Move((double)pag.CenterX-((double)sh.LeftX+(double)sh.RightX)/2,(double)pag.CenterY-((double)sh.BottomY+(double)sh.TopY)/2); } Probar(()=>File.Delete(f)); if(corte!=null&&corte.Trazos.Count>0) sh=PonerCorte(d,capa,sh,corte,nombre); return (object)sh; })); }
+    return EnMm<object>("imagen preparada",d,(Func<object>)(()=>{ dynamic pag=d.ActivePage; dynamic capa=CapaDeTrabajo(pag); capa.Activate(); dynamic sh=Importar(capa,f); if(nombre!=null||lpi>0) Probar(()=>{sh.Name=(nombre??"diseno")+(lpi>0?MarcaTrama(lpi,fw,fh):"");});
+      if(de!=null){ sh.SetSize(fw,fh); sh.Move(de.X+(de.W-fw)/2-(double)sh.LeftX,de.Y+(de.H-fh)/2-(double)sh.BottomY); if(reemplazar) Probar(()=>((dynamic)de.Original).Delete()); }
+      else { sh.SetSize(fw,fh); sh.Move((double)pag.CenterX-((double)sh.LeftX+(double)sh.RightX)/2,(double)pag.CenterY-((double)sh.BottomY+(double)sh.TopY)/2); } Probar(()=>File.Delete(f)); if(corte!=null&&corte.Trazos.Count>0) sh=PonerCorte(d,capa,sh,corte,nombre); return (object)sh; })); }
+  // La medida con que se hicieron los puntos viaja en el nombre del objeto: si despues lo agrandan, se nota.
+  static string MarcaTrama(double lpi,double w,double h){ return string.Format(System.Globalization.CultureInfo.InvariantCulture," · semitono {0:0} lpi · {1:0.0}x{2:0.0} mm",lpi,w,h); }
+  static void TramasCambiadas(dynamic s,List<double[]> mal){ string n=null; try{ n=(string)s.Name; }catch{} var m=System.Text.RegularExpressions.Regex.Match(n??"",@"semitono (\d+) lpi · ([\d.]+)x([\d.]+) mm");
+    if(m.Success){ var c=System.Globalization.CultureInfo.InvariantCulture; double w=double.Parse(m.Groups[2].Value,c),h=double.Parse(m.Groups[3].Value,c),a=(double)s.SizeWidth,b=(double)s.SizeHeight,ang=0; try{ ang=(double)s.RotationAngle; }catch{}
+      if(Math.Abs(ang/90-Math.Round(ang/90))<.01){ Func<double,double,bool> igual=(x,y)=>Math.Abs(x-y)<=Math.Max(.4,y*.01); if(!(igual(a,w)&&igual(b,h))&&!(igual(a,h)&&igual(b,w))){ double lpi=double.Parse(m.Groups[1].Value,c); mal.Add(new[]{lpi,lpi*Math.Max(w,h)/Math.Max(a,b)}); } } return; }
+    if((int)s.Type==cdrGroup) foreach(dynamic k in Lista(s.Shapes)) TramasCambiadas(k,mal); }
   /// Hasta donde llega lo que ya hay en la hoja (null si esta vacia).
   public double? FondoOcupado(){ var d=Doc(); return EnMm<double?>("revisar",d,(Func<double?>)(()=>{ dynamic pag=d.ActivePage; double? r=null; double x=(double)pag.LeftX,x2=(double)pag.RightX; foreach(dynamic c in Capas(pag)) if(!EsVioleta(c)&&!Especial(c)) foreach(dynamic s in Lista(c.Shapes)) if((double)s.RightX>x&&(double)s.LeftX<x2){ double b=(double)s.BottomY; if(r==null||b<r) r=b; } return r; })); }
   /// Ubica las recien llegadas debajo de lo que habia, sin moverlo. Devuelve si entraron en la hoja.
@@ -131,11 +137,12 @@ public class Corel {
     foreach(dynamic c in Capas(pag)){ if(EsVioleta(c)||Especial(c))continue; foreach(dynamic s in Lista(c.Shapes)){ n++; if((double)s.LeftX<x-.5||(double)s.RightX>x2+.5||(double)s.BottomY<y-.5||(double)s.TopY>y2+.5)fuera++;
       var bs=new List<dynamic>(); Bitmaps(s,bs); foreach(dynamic b in bs){ dynamic q=b; Probar(()=>{ double dp=(double)q.Bitmap.ResolutionX; if(dp<minDpi){pocos++;peor=Math.Min(peor,dp);} if(!(bool)q.Bitmap.Transparent)opacas++; }); } } }
     if(n==0){ r.Add("✖ "+L.T("La plancha está vacía.")); return r; } r.Add(L.T("✔ {0} diseños en {1:0.#} × {2:0.#} cm.",n,(x2-x)/10,(y2-y)/10));
+    var tr=new List<double[]>(); foreach(dynamic c in Capas(pag)) if(!EsVioleta(c)&&!Especial(c)) foreach(dynamic s in Lista(c.Shapes)) TramasCambiadas(s,tr); if(tr.Count>0) r.Add(L.T("⚠ {0} diseños con semitonos cambiaron de tamaño en Corel: el punto era de {1:0} lpi y ahora es de unos {2:0}. Volvé a mandarlos con la medida nueva.",tr.Count,tr[0][0],tr[0][1]));
     int nc=Cortes(pag).Count; if(nc>0) r.Add(L.T("✂ {0} contornos de corte.",nc));
     if(fuera>0) r.Add(L.T("✖ {0} se salen de la página: esa parte se corta.",fuera)); 
     if(opacas>0) r.Add(L.T("⚠ {0} imágenes no tienen transparencia: salen con su fondo, como rectángulo. Si no querías eso, pasalas por el paso 2.",opacas));
     if(pocos>0) r.Add(L.T("⚠ {0} imágenes tienen menos de {1} dpi (la peor, {2:0}): pueden salir borrosas.",pocos,minDpi,peor));
-    if(fuera+opacas+pocos==0) r.Add(L.T("✔ No encontré problemas.")); return r; })); }
+    if(fuera+opacas+pocos+tr.Count==0) r.Add(L.T("✔ No encontré problemas.")); return r; })); }
   public InformePdf ExportarPdf(string ruta,bool cmyk){ string c; int n; CrearPdf(ruta,cmyk,0,out c,out n); return RevisorPdf.Revisar(ruta); }
   /// corte: 0 = en un PDF aparte, 1 = en el mismo PDF, 2 = no sale. Devuelve el archivo de corte (o null) y cuantos contornos hay.
   public void CrearPdf(string ruta,bool cmyk,int corte,out string rutaCorte,out int cuantos){ var d=Doc(); string rc=null; int n=0; EnMm<bool>("exportar",d,(Func<bool>)(()=>{ dynamic pag=d.ActivePage; List<dynamic> cs=Cortes(pag); n=cs.Count; dynamic v=BuscarVioleta(pag); if(v!=null){ v.Editable=true; Vaciar(v); }

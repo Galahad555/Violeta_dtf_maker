@@ -6,12 +6,12 @@ Programa para Windows que ayuda a preparar planchas de **DTF textil** con CorelD
 
 ![Violeta](docs/pantalla-es.png)
 
-> **Versión de prueba (0.4).** La parte que maneja CorelDRAW se probó con un Corel simulado, y ya se conectó a CorelDRAW 2026, pero falta probar cada paso. Probalo primero con una copia de tu archivo.
+> **Versión de prueba (0.5).** La parte que maneja CorelDRAW se probó con un Corel simulado, y ya se conectó a CorelDRAW 2026, pero falta probar cada paso. Probalo primero con una copia de tu archivo.
 
 ## Qué hace
 
 1. **Nueva plancha:** crea la hoja en Corel con un fondo violeta que no sale en el PDF.
-2. **Preparar imagen:** quita el fondo sin borrar ese mismo color adentro del logo, y hace semitonos para telas oscuras o claras. Se pueden cargar varios archivos o una carpeta, usar los mismos ajustes en todos y mandarlos juntos.
+2. **Preparar imagen:** quita el fondo sin borrar ese mismo color adentro del logo, y hace semitonos para telas oscuras o claras. El punto se calcula sobre la medida impresa: el mismo lpi sale igual en cualquier imagen. Se pueden cargar varios archivos o una carpeta, usar los mismos ajustes en todos y mandarlos juntos.
    También agrega el **contorno de corte** para TPU o vinilo imprimible: el logo va impreso entero y el plotter corta solo el borde.
 3. **Vectorizar:** usa PowerTRACE con opciones simples.
 4. **Acomodar:** repite diseños y los ubica para gastar menos largo.

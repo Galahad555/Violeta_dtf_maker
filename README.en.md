@@ -6,12 +6,12 @@ A Windows program that helps prepare **textile DTF** gang sheets with CorelDRAW,
 
 ![Violeta](docs/screenshot-en.png)
 
-> **Test version (0.4).** The part that drives CorelDRAW was tested against a simulated Corel and has connected to CorelDRAW 2026, but each step still needs real testing. Try it on a copy of your file first.
+> **Test version (0.5).** The part that drives CorelDRAW was tested against a simulated Corel and has connected to CorelDRAW 2026, but each step still needs real testing. Try it on a copy of your file first.
 
 ## What it does
 
 1. **New sheet:** creates the Corel page with a violet background that isn't exported.
-2. **Prepare image:** removes the background without erasing the same color inside the logo, and makes halftones for dark or light fabric. You can load several files or a folder, use the same settings for all and send them together.
+2. **Prepare image:** removes the background without erasing the same color inside the logo, and makes halftones for dark or light fabric. Dots are based on the printed size, so the same lpi looks the same on any image. You can load several files or a folder, use the same settings for all and send them together.
    It can also add a **cut outline** for printable TPU or vinyl: the logo is printed whole and the plotter only cuts the edge.
 3. **Vectorize:** runs PowerTRACE with simple options.
 4. **Arrange:** repeats designs and places them to use less length.

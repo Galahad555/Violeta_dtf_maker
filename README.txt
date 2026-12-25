@@ -1,4 +1,4 @@
-﻿VIOLETA 0.4 - test version
+﻿VIOLETA 0.5 - test version
 
 WHAT YOU NEED
 - Windows 10 or 11.
@@ -27,10 +27,16 @@ FIRST TEST (use a COPY of a file, not a real job)
 6. Step 5: "Check the sheet", then "Export the PDF".
 7. Look at it in "Check a PDF" and import it over violet before sending it.
 
+HALFTONES: ALWAYS THE SAME DOT
+1. In step 2, first enter how many cm wide the image will be when printed.
+2. Choose the halftone and dot size (lpi). The same number looks the same on every image.
+3. If you resize it in Corel later, the dots change. "Check the sheet" (step 5) warns you.
+   In that case, change the size in Violeta and send it again.
+
 SEVERAL IMAGES AT ONCE
 1. In step 2, "Open files" and pick several with Ctrl or Shift. You can also drop them, or a folder.
 2. Get one right and click "Use these settings for all".
-3. Check each one by clicking its thumbnail. The width is set per image.
+3. Check each one by clicking its thumbnail. The width is set per image, or with "Use this width for all".
 4. "Send all" places them in Corel below what is already there. A green tick marks the ones already sent.
 
 TPU OR VINYL WITH CONTOUR CUTTING

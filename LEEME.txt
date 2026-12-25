@@ -1,4 +1,4 @@
-﻿VIOLETA 0.4 - versión de prueba
+﻿VIOLETA 0.5 - versión de prueba
 
 QUÉ NECESITÁS
 - Windows 10 u 11.
@@ -27,10 +27,16 @@ PRIMERA PRUEBA (con una COPIA de un archivo, no con un trabajo real)
 6. Paso 5: "Revisar la plancha" y después "Exportar el PDF".
 7. Mirá el PDF en "Revisar un PDF" e importalo sobre violeta antes de mandarlo.
 
+SEMITONOS: SIEMPRE EL MISMO PUNTO
+1. En el paso 2, poné primero cuántos cm va a medir impresa la imagen.
+2. Elegí los semitonos y el tamaño del punto (lpi). El mismo número sale igual en todas las imágenes.
+3. Si después la agrandás o achicás en Corel, el punto cambia. "Revisar la plancha" (paso 5) te avisa.
+   En ese caso, cambiá la medida en Violeta y volvé a mandarla.
+
 VARIAS IMÁGENES A LA VEZ
 1. En el paso 2, "Abrir archivos" y elegí varios con Ctrl o Shift. También podés arrastrarlos, o una carpeta.
 2. Dejá bien una y tocá "Usar estos ajustes en todas".
-3. Revisalas tocando las miniaturas. El ancho se elige en cada una.
+3. Revisalas tocando las miniaturas. El ancho se elige en cada una, o con "Usar este ancho en todas".
 4. "Mandar todas" las pone en Corel debajo de lo que ya haya. El tilde verde marca las que ya están.
 
 TPU O VINILO CON CORTE DE CONTORNO

@@ -82,12 +82,15 @@ public static class Proceso {
         foreach(int i in nu)fuera[i]=true; }
       m=orig.Clonar(); for(int i=0;i<fuera.Length;i++) if(fuera[i]) m.P[i]=0; }
     if(s.Modo!=ModoTrama.Nada){ 
-      // Los puntos necesitan 300 dpi o mas para salir redondos.
-      double f=s.Modo==ModoTrama.BordesDuros||m.Dpi>=299?1:300/m.Dpi;
+      // El punto se mide en lineas por pulgada IMPRESA. Antes de tramar, la imagen se lleva a una resolucion que depende
+      // del lpi y no del archivo: asi el mismo lpi da el mismo punto venga de donde venga.
+      double f=1,obj=Resolucion(s.Lpi); if(s.Modo!=ModoTrama.BordesDuros){ if(m.Dpi<obj-1) f=obj/m.Dpi; else if(m.Dpi>601) f=600/m.Dpi; }
       if(f>1&&(double)m.W*m.H*f*f>80e6) f=Math.Max(1,Math.Sqrt(80e6/((double)m.W*m.H)));
-      if(f>1) m=m.Agrandar(f); else if(m==orig) m=orig.Clonar();
+      if(f!=1) m=m.Agrandar(f); else if(m==orig) m=orig.Clonar();
       Tramar(m,s); }
     return m; }
+  /// Al menos 10 pixeles por punto, entre 300 y 600 dpi.
+  public static double Resolucion(double lpi){ return Math.Max(300,Math.Min(600,lpi*10)); }
   static double Umbral(double u,double v,FormaPunto f){ // u,v en [-.5,.5]; devuelve 0 (centro) a 1
     double a=Math.Cos(2*Math.PI*u), b=Math.Cos(2*Math.PI*v);
     switch(f){ case FormaPunto.Linea: return Math.Abs(v)*2; 
