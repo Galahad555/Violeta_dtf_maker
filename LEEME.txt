@@ -10,12 +10,12 @@ INSTALAR
 3. Windows puede avisar que no conoce al autor, porque el programa no tiene firma paga.
    Tocá "Más información" > "Ejecutar de todas formas".
    Si el antivirus lo bloquea, no lo desactives: avisá.
-4. Abajo a la izquierda podés crear un acceso en el escritorio.
-5. Ahí mismo se cambia el idioma (English / Español).
+4. En "Ajustes" podés crear un acceso en el escritorio.
+5. Ahí mismo se cambian el idioma y el tema (oscuro o claro).
 Para desinstalarlo, borrá la carpeta.
 
 PRUEBA RÁPIDA
-Abrí Corel y tocá "Probar todo con Corel", abajo a la izquierda. Prueba todos los pasos en un
+Abrí Corel y tocá "Probar" en Ajustes, "Probar todo con Corel". Prueba todos los pasos en un
 archivo nuevo y te dice cuáles andan.
 
 PRIMERA PRUEBA (con una COPIA de un archivo, no con un trabajo real)
@@ -23,8 +23,8 @@ PRIMERA PRUEBA (con una COPIA de un archivo, no con un trabajo real)
 2. Paso 1: "Crear la plancha en Corel". Tiene que aparecer una hoja violeta.
 3. Importá un logo en Corel y dejalo seleccionado.
 4. Paso 2: "Traer de Corel" > "Quitar fondo automático" > "Mandar a Corel".
-5. Paso 4: poné cantidad 5 y tocá "Repetir y acomodar lo seleccionado".
-6. Paso 5: "Revisar la plancha" y después "Exportar el PDF".
+5. Paso 4: poné cantidad 5 y tocá "Repetir y acomodar".
+6. Paso 5: "Revisar" y después "Exportar el PDF".
 7. Mirá el PDF en "Revisar un PDF" e importalo sobre violeta antes de mandarlo.
 
 SEMITONOS: SIEMPRE EL MISMO PUNTO
@@ -49,10 +49,11 @@ Sirve para material que se imprime y después se corta. El logo va impreso enter
 "Guardar PNG" también guarda la línea en un SVG con la misma medida.
 
 SI ALGO FALLA
-Tocá "Ver registro de errores", copiá el texto y pasámelo junto con qué botón tocaste.
+En Ajustes abrí "Ver registro de errores", copiá el texto y pasámelo junto con qué botón tocaste.
 En Corel, Ctrl+Z deshace lo que hizo el programa.
 
 ACTUALIZACIONES
-Al abrir, Violeta se fija en GitHub si hay una versión nueva. Si hay, aparece "Actualizar ahora" arriba.
-También podés tocar "Buscar actualizaciones", abajo a la izquierda. Ahí mismo se apaga la búsqueda al abrir.
+Al abrir, Violeta se fija en GitHub si hay una versión nueva. Si hay, te muestra qué trae
+y se instala con "Actualizar y reiniciar". También podés tocar "Buscar actualizaciones" en Ajustes.
+Ahí mismo se apaga la búsqueda al abrir.
 Para eso usa internet, pero no manda tus archivos a ningún lado.

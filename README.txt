@@ -10,12 +10,12 @@ INSTALL
 3. Windows may say it doesn't know the publisher, because the program has no paid signature.
    Click "More info" > "Run anyway".
    If your antivirus blocks it, don't turn the antivirus off: report it.
-4. At the bottom left you can create a desktop shortcut.
-5. You can also switch languages there (English / Español).
+4. In "Settings" you can create a desktop shortcut.
+5. You can also change the language and theme there (dark or light).
 To uninstall, delete the folder.
 
 QUICK TEST
-Open Corel and click "Test everything with Corel" at the bottom left. It runs every step in a
+Open Corel and click "Run test" in Settings, "Test everything with Corel". It runs every step in a
 new file and tells you which ones work.
 
 FIRST TEST (use a COPY of a file, not a real job)
@@ -23,8 +23,8 @@ FIRST TEST (use a COPY of a file, not a real job)
 2. Step 1: "Create the sheet in Corel". A violet page should appear.
 3. Import a logo in Corel and leave it selected.
 4. Step 2: "Get from Corel" > "Remove automatically" > "Send to Corel".
-5. Step 4: enter 5 copies and click "Repeat and arrange the selection".
-6. Step 5: "Check the sheet", then "Export the PDF".
+5. Step 4: enter 5 copies and click "Repeat and arrange".
+6. Step 5: "Check", then "Export the PDF".
 7. Look at it in "Check a PDF" and import it over violet before sending it.
 
 HALFTONES: ALWAYS THE SAME DOT
@@ -49,10 +49,11 @@ For material that is printed first and then cut. The logo is printed whole, grad
 "Save PNG" also saves the line as an SVG of the same size.
 
 IF SOMETHING FAILS
-Click "View error log", copy the text and send it along with the button you clicked.
+In Settings open "View error log", copy the text and send it along with the button you clicked.
 In Corel, Ctrl+Z undoes what the program did.
 
 UPDATES
-When it opens, Violeta checks GitHub for a new version. If there is one, "Update now" appears at the top.
-You can also click "Check for updates" at the bottom left. You can turn off the check on start there.
+When it opens, Violeta checks GitHub for a new version. If there is one, it shows what it
+brings and installs with "Update and restart". You can also click "Check for updates" in Settings.
+You can turn off the check on start there.
 It uses the internet for that, but never sends your files anywhere.

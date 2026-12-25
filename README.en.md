@@ -18,7 +18,7 @@ A Windows program that helps prepare **textile DTF** gang sheets with CorelDRAW,
 5. **Export:** checks the sheet and exports a PDF 1.7, which supports transparency. If there are outlines, they go in a separate cut PDF.
 6. **Check a PDF:** warns if the format doesn't support transparency or if images have a white box. Works without Corel.
 
-It looks for new versions on GitHub when it opens (you can turn that off) and updates with one click. It never sends your files anywhere. Switch languages at the bottom left.
+It looks for new versions on GitHub when it opens (you can turn that off) and updates with one click. It never sends your files anywhere. Change the language and theme (dark or light) in Settings.
 
 ## Use it
 
