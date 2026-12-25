@@ -6,7 +6,7 @@ A Windows program that helps prepare **textile DTF** gang sheets with CorelDRAW,
 
 ![Violeta](docs/screenshot-en.png)
 
-> **Test version (0.5).** The part that drives CorelDRAW was tested against a simulated Corel and has connected to CorelDRAW 2026, but each step still needs real testing. Try it on a copy of your file first.
+> **Test version.** The part that drives CorelDRAW was tested against a simulated Corel and has connected to CorelDRAW 2026, but each step still needs real testing. Try it on a copy of your file first.
 
 ## What it does
 
@@ -18,9 +18,11 @@ A Windows program that helps prepare **textile DTF** gang sheets with CorelDRAW,
 5. **Export:** checks the sheet and exports a PDF 1.7, which supports transparency. If there are outlines, they go in a separate cut PDF.
 6. **Check a PDF:** warns if the format doesn't support transparency or if images have a white box. Works without Corel.
 
-The program doesn't use the internet. Switch languages at the bottom left.
+It looks for new versions on GitHub when it opens (you can turn that off) and updates with one click. It never sends your files anywhere. Switch languages at the bottom left.
 
 ## Use it
+
+**[Download the latest version](https://github.com/Galahad555/Violeta_dtf_maker/releases/latest)** (`Violeta.zip`).
 
 You need Windows 10 or 11 and, for steps 1, 3, 4 and 5, CorelDRAW open. Instructions and a guided test are in [README.txt](README.txt).
 
@@ -29,6 +31,14 @@ You need Windows 10 or 11 and, for steps 1, 3, 4 and 5, CorelDRAW open. Instruct
 On Windows, double-click `compilar.bat`: it uses the compiler that ships with the system. On Linux, run `./compilar.sh` with Mono (`mono-devel` package). The program ends up in `dist/`.
 
 Tests: `dist\Pruebas.exe .`
+
+## Releasing a version
+
+1. Change the number in `src/Version.cs`.
+2. Add that version to `CAMBIOS.md`, with `es:` and `en:` lines.
+3. Push to `main`. GitHub builds, tests and publishes it, and users see the notice.
+
+The repo must be public for updates to work.
 
 ## Adding a language
 

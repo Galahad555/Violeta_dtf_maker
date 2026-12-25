@@ -1,4 +1,4 @@
-﻿VIOLETA 0.5 - test version
+﻿VIOLETA - test version
 
 WHAT YOU NEED
 - Windows 10 or 11.
@@ -52,4 +52,7 @@ IF SOMETHING FAILS
 Click "View error log", copy the text and send it along with the button you clicked.
 In Corel, Ctrl+Z undoes what the program did.
 
-The program doesn't use the internet or send files anywhere.
+UPDATES
+When it opens, Violeta checks GitHub for a new version. If there is one, "Update now" appears at the top.
+You can also click "Check for updates" at the bottom left. You can turn off the check on start there.
+It uses the internet for that, but never sends your files anywhere.

@@ -1,4 +1,4 @@
-﻿VIOLETA 0.5 - versión de prueba
+﻿VIOLETA - versión de prueba
 
 QUÉ NECESITÁS
 - Windows 10 u 11.
@@ -52,4 +52,7 @@ SI ALGO FALLA
 Tocá "Ver registro de errores", copiá el texto y pasámelo junto con qué botón tocaste.
 En Corel, Ctrl+Z deshace lo que hizo el programa.
 
-El programa no usa internet ni manda archivos a ningún lado.
+ACTUALIZACIONES
+Al abrir, Violeta se fija en GitHub si hay una versión nueva. Si hay, aparece "Actualizar ahora" arriba.
+También podés tocar "Buscar actualizaciones", abajo a la izquierda. Ahí mismo se apaga la búsqueda al abrir.
+Para eso usa internet, pero no manda tus archivos a ningún lado.

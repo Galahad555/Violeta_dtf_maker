@@ -1,4 +1,4 @@
-name: Compilar y probar
+name: Compilar, probar y publicar
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
@@ -16,5 +16,27 @@ jobs:
           name: Violeta
           path: |
             dist/Violeta.exe
+            dist/Pruebas.exe
             LEEME.txt
             README.txt
+  # Si el numero de src/Version.cs es nuevo, publica la version y comprueba que se pueda actualizar de verdad.
+  publicar:
+    needs: windows
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: windows-latest
+    concurrency: publicar
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: Violeta
+      - id: publicar
+        run: .\herramientas\publicar.ps1
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - if: steps.publicar.outputs.publicada == 'si'
+        run: dist\Pruebas.exe --actualizar-de-verdad
+        shell: cmd
