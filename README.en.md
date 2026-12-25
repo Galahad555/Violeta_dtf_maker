@@ -6,7 +6,7 @@ A Windows program that helps prepare **textile DTF** gang sheets with CorelDRAW,
 
 ![Violeta](docs/screenshot-en.png)
 
-> **Test version (0.2).** The part that drives CorelDRAW was tested against a simulated Corel, not a real one yet. Try it on a copy of your file first.
+> **Test version (0.2.1).** The part that drives CorelDRAW was tested against a simulated Corel and has connected to CorelDRAW 2026, but each step still needs real testing. Try it on a copy of your file first.
 
 ## What it does
 
@@ -35,7 +35,7 @@ Texts live in `src/Idioma.cs`, keyed by the Spanish string. The tests fail if an
 
 ## To do
 
-- [ ] Test with a real CorelDRAW
+- [ ] Test every step with a real CorelDRAW
 - [ ] Open it from a button inside Corel
 - [ ] Per-shop settings and batch image processing
 - [ ] White and varnish layers for UV DTF

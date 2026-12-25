@@ -1,4 +1,4 @@
-﻿VIOLETA 0.2 - test version
+﻿VIOLETA 0.2.1 - test version
 
 WHAT YOU NEED
 - Windows 10 or 11.

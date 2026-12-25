@@ -1,6 +1,6 @@
 using System; using System.Collections.Generic; using System.Drawing; using System.Drawing.Drawing2D; using System.IO; using System.Threading;
 using System.Threading.Tasks; using System.Windows.Forms; using System.Runtime.InteropServices; using System.Diagnostics;
-[assembly: System.Reflection.AssemblyTitle("Violeta")] [assembly: System.Reflection.AssemblyVersion("0.2.0.0")] [assembly: System.Reflection.AssemblyProduct("Violeta")]
+[assembly: System.Reflection.AssemblyTitle("Violeta")] [assembly: System.Reflection.AssemblyVersion("0.2.1.0")] [assembly: System.Reflection.AssemblyProduct("Violeta")]
 namespace Violeta {
 static class Programa {
   [DllImport("user32.dll")] static extern bool SetProcessDPIAware();
@@ -38,7 +38,7 @@ public class Ventana:Form {
   Lienzo lienzo; Img orig,res; ImagenDeCorel deCorel; Ajustes aj=new Ajustes(); System.Windows.Forms.Timer espera; int turno; Label info; ComboBox cTrama,cForma,cVer; TrackBar tTol,tComer,tLpi,tAng; CheckBox kBorrar,kReemp; Label lTol,lComer,lLpi,lAng,ayudaTrama; Panel pTrama; string nombre="diseno"; bool encajar; NumericUpDown nAncho; Panel pAncho; RadioButton rTex,rUv; bool procesando;
   public Ventana():this(null){}
   Ventana(Ventana v){ corel=v==null?new Corel():v.corel;
-    SuspendLayout(); Text="Violeta 0.2 · "+L.T("versión de prueba"); Font=new Font("Segoe UI",9.5f); BackColor=Claro; ClientSize=new Size(1120,740); MinimumSize=new Size(960,640); StartPosition=FormStartPosition.CenterScreen; AutoScaleDimensions=new SizeF(96,96); AutoScaleMode=AutoScaleMode.Dpi;
+    SuspendLayout(); Text="Violeta 0.2.1 · "+L.T("versión de prueba"); Font=new Font("Segoe UI",9.5f); BackColor=Claro; ClientSize=new Size(1120,740); MinimumSize=new Size(960,640); StartPosition=FormStartPosition.CenterScreen; AutoScaleDimensions=new SizeF(96,96); AutoScaleMode=AutoScaleMode.Dpi;
     try{ Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);}catch{}
     cont=new Panel{Dock=DockStyle.Fill,BackColor=Claro}; var izq=new Panel{Dock=DockStyle.Left,Width=214,BackColor=Osc}; Controls.Add(cont); Controls.Add(izq);
     var logo=new Label{Text="Violeta",ForeColor=Color.White,Font=new Font("Segoe UI",16,FontStyle.Bold),Dock=DockStyle.Top,Height=62,TextAlign=ContentAlignment.MiddleLeft,Padding=new Padding(14,0,0,0)};
