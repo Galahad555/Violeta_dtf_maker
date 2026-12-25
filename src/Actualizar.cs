@@ -26,6 +26,11 @@ public static class Actualizador {
   public static void Limpiar(string carpeta){ for(int i=0;i<20;i++){ bool queda=false; try{ foreach(var f in Directory.GetFiles(carpeta,"Violeta.anterior.*.exe")) try{ File.Delete(f); }catch{ queda=true; } }catch{ return; } if(!queda) return; Thread.Sleep(500); } }
   static string Preferencia{get{ return Path.Combine(Path.GetDirectoryName(Registro.Ruta),"sin_buscar.txt"); }}
   public static bool BuscarAlAbrir{ get{ try{ return !File.Exists(Preferencia); }catch{ return true; } } set{ try{ if(value) File.Delete(Preferencia); else File.WriteAllText(Preferencia,""); }catch{} } }
+  static string ArchivoVista{get{ return Path.Combine(Path.GetDirectoryName(Registro.Ruta),"version_vista.txt"); }}
+  /// Ultima version que ya se le ofrecio a la persona: el cartel se abre solo una vez por version.
+  public static string Vista{ get{ try{ return File.Exists(ArchivoVista)?File.ReadAllText(ArchivoVista).Trim():""; }catch{ return ""; } } set{ try{ File.WriteAllText(ArchivoVista,value); }catch{} } }
+  /// Lo que CAMBIOS.md, que viaja adentro del programa, dice de esta version.
+  public static string CambiosDeEsta(){ try{ using(var s=Assembly.GetExecutingAssembly().GetManifestResourceStream("CAMBIOS.md")) using(var r=new StreamReader(s,Encoding.UTF8)){ var m=Regex.Match(r.ReadToEnd().Replace("\r",""),@"(?ms)^## "+Regex.Escape(Corta(Actual))+@"\n(.*?)(?=^## |\z)"); string t=""; foreach(Match x in Regex.Matches(m.Groups[1].Value,L.Ingles?"(?m)^- en: (.+)$":"(?m)^- es: (.+)$")) t+=(t==""?"":"\n")+"• "+x.Groups[1].Value; return t; } }catch{ return ""; } }
   public static void Abrir(string url){ Process.Start(new ProcessStartInfo(url){UseShellExecute=true}); }
 }
 }

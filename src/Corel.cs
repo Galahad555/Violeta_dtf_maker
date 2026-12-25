@@ -33,7 +33,7 @@ public class Corel {
     foreach(var id in ids.Distinct()){ 
       try{ App=System.Runtime.InteropServices.Marshal.GetActiveObject(id); Registro.Anotar("conectado a "+id); return; }catch{}
       try{ var t=Type.GetTypeFromProgID(id); if(t==null)continue; App=Activator.CreateInstance(t); if(App!=null){ Probar(()=>{App.Visible=true;}); Registro.Anotar("conectado (nuevo) a "+id); return; } }catch(Exception e){Registro.Anotar(id+": "+e.Message);} }
-    throw new AvisoException("CorelDRAW está abierto pero no deja conectarse.\n\nSi lo abriste \"como administrador\", cerralo y abrilo normal. Si sigue igual, pasame el registro (botón de abajo a la izquierda)."); }
+    throw new AvisoException("CorelDRAW está abierto pero no deja conectarse.\n\nSi lo abriste \"como administrador\", cerralo y abrilo normal. Si sigue igual, pasame el registro (está en Ajustes)."); }
   dynamic Doc(){ Conectar(); if((int)App.Documents.Count==0) throw new AvisoException("No hay ningún archivo abierto en CorelDRAW.\n\nCreá una plancha nueva en el paso 1 o abrí un archivo."); return App.ActiveDocument; }
   T EnMm<T>(string nombre,dynamic doc,Func<T> f){
     object u=doc.Unit; doc.Unit=cdrInch; double p=(double)doc.ActivePage.SizeWidth; doc.Unit=cdrMillimeter; double m=(double)doc.ActivePage.SizeWidth;

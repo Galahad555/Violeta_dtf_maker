@@ -10,5 +10,5 @@ bajar Microsoft.Net.Compilers.Toolset/3.11.0 roslyn
 REF="$H/net45/build/.NETFramework/v4.5"; CSC="$H/roslyn/tasks/net472/csc.exe"
 R="-nostdlib -noconfig -codepage:65001 -langversion:5 -deterministic"
 for d in mscorlib System System.Core System.Drawing Microsoft.CSharp System.Windows.Forms; do R="$R -r:$REF/$d.dll"; done
-mono "$CSC" -nologo -target:winexe -optimize+ -win32icon:src/icono.ico -out:dist/Violeta.exe $R src/*.cs
-mono "$CSC" -nologo -main:Pruebas -out:dist/Pruebas.exe $R src/*.cs tests/*.cs
+mono "$CSC" -nologo -resource:CAMBIOS.md,CAMBIOS.md -target:winexe -optimize+ -win32icon:src/icono.ico -out:dist/Violeta.exe $R src/*.cs
+mono "$CSC" -nologo -resource:CAMBIOS.md,CAMBIOS.md -main:Pruebas -out:dist/Pruebas.exe $R src/*.cs tests/*.cs

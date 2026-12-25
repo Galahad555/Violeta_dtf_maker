@@ -2,6 +2,16 @@
 
 El programa muestra las líneas `es:` y `en:` de cada versión al ofrecer la actualización.
 
+## 0.7
+- es: Diseño nuevo, con tema oscuro y claro.
+- es: Las actualizaciones muestran qué trae cada versión, y se instalan y reinician solas.
+- es: Hay una página de Ajustes con el idioma, el tema, la versión y las pruebas de Corel.
+- es: Al preparar imágenes, los botones para mandar y guardar quedan siempre a mano.
+- en: New design, with dark and light themes.
+- en: Updates show what each version brings, then install and restart by themselves.
+- en: There is a Settings page with language, theme, version and the Corel tests.
+- en: When preparing images, the send and save buttons are always at hand.
+
 ## 0.6
 - es: Violeta busca versiones nuevas al abrir y se actualiza con un botón.
 - es: El número de versión se ve abajo a la izquierda.

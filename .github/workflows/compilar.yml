@@ -11,6 +11,16 @@ jobs:
         shell: cmd
       - run: dist\Pruebas.exe .
         shell: cmd
+      - run: dist\Pruebas.exe --capturas capturas
+        shell: cmd
+        continue-on-error: true
+        timeout-minutes: 3
+      - uses: actions/upload-artifact@v4
+        if: always()
+        continue-on-error: true
+        with:
+          name: capturas
+          path: capturas
       - uses: actions/upload-artifact@v4
         with:
           name: Violeta

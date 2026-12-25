@@ -20,7 +20,7 @@ public class ItemImagen {
 }
 /// Tira de miniaturas: clic para elegir, la X para sacar.
 class Tira:Control { public List<ItemImagen> Items=new List<ItemImagen>(); public int Actual=-1; public event Action<int> Elegir,Quitar; readonly HScrollBar barra=new HScrollBar{Dock=DockStyle.Bottom,Visible=false}; int sobre=-1;
-  public Tira(){ DoubleBuffered=true; SetStyle(ControlStyles.ResizeRedraw|ControlStyles.Selectable,true); Controls.Add(barra); barra.ValueChanged+=(s,e)=>Invalidate(); }
+  public Tira(){ DoubleBuffered=true; SetStyle(ControlStyles.ResizeRedraw|ControlStyles.Selectable,true); Controls.Add(barra); Nativo.Barras(barra); barra.ValueChanged+=(s,e)=>Invalidate(); }
   int Celda{get{return (int)(ClientSize.Height*.84);}}
   Rectangle Caja(int i){ return new Rectangle(8+i*(Celda+8)-(barra.Visible?barra.Value:0),6,Celda,ClientSize.Height-(barra.Visible?barra.Height:0)-12); }
   Rectangle Cruz(Rectangle c){ int l=Math.Max(16,Celda/5); return new Rectangle(c.Right-l-2,c.Y+2,l,l); }
@@ -33,12 +33,12 @@ class Tira:Control { public List<ItemImagen> Items=new List<ItemImagen>(); publi
   protected override void OnMouseDown(MouseEventArgs e){ Focus(); int i=En(e.Location); if(i<0||e.Button!=MouseButtons.Left)return; if(Cruz(Caja(i)).Contains(e.Location)){ if(Quitar!=null)Quitar(i); } else if(i!=Actual&&Elegir!=null)Elegir(i); }
   protected override bool IsInputKey(Keys k){ return k==Keys.Left||k==Keys.Right||base.IsInputKey(k); }
   protected override void OnKeyDown(KeyEventArgs e){ int n=Actual+(e.KeyCode==Keys.Right?1:e.KeyCode==Keys.Left?-1:0); if(n!=Actual&&n>=0&&n<Items.Count&&Elegir!=null)Elegir(n); base.OnKeyDown(e); }
-  protected override void OnPaint(PaintEventArgs e){ var g=e.Graphics; g.Clear(Color.FromArgb(236,232,245)); g.InterpolationMode=InterpolationMode.HighQualityBilinear; g.SmoothingMode=SmoothingMode.AntiAlias; using(var fu=new Font("Segoe UI",8f)) using(var fx=new Font("Segoe UI",8.5f,FontStyle.Bold))
-    for(int i=0;i<Items.Count;i++){ var c=Caja(i); if(c.Right<0||c.X>Width)continue; var it=Items[i]; int t=fu.Height+4; var a=new Rectangle(c.X,c.Y,c.Width,c.Height-t); using(var br=new SolidBrush(Color.FromArgb(150,60,255))) g.FillRectangle(br,a);
+  protected override void OnPaint(PaintEventArgs e){ var g=e.Graphics; g.Clear(Tema.Menu); g.InterpolationMode=InterpolationMode.HighQualityBilinear; g.SmoothingMode=SmoothingMode.AntiAlias; using(var fu=new Font("Segoe UI",8f)) using(var fx=new Font("Segoe UI",8.5f,FontStyle.Bold))
+    for(int i=0;i<Items.Count;i++){ var c=Caja(i); if(c.Right<0||c.X>Width)continue; var it=Items[i]; int t=fu.Height+4; var a=new Rectangle(c.X,c.Y,c.Width,c.Height-t); Tema.Llenar(g,a,8*Tema.E,Color.FromArgb(150,60,255));
       if(it.Mini!=null){ float f=Math.Min((a.Width-8f)/it.Mini.Width,(a.Height-8f)/it.Mini.Height); g.DrawImage(it.Mini,new RectangleF(a.X+(a.Width-it.Mini.Width*f)/2,a.Y+(a.Height-it.Mini.Height*f)/2,it.Mini.Width*f,it.Mini.Height*f)); }
-      if(i==Actual) using(var p=new Pen(Color.FromArgb(32,27,48),3)) g.DrawRectangle(p,a.X+1,a.Y+1,a.Width-3,a.Height-3);
+      if(i==Actual) Tema.Borde(g,a,8*Tema.E,Tema.Texto,2.5f*Tema.E);
       if(it.YaEnviada){ int l=Cruz(c).Width; var q=new Rectangle(a.X+3,a.Y+3,l,l); using(var br=new SolidBrush(Color.FromArgb(20,130,70))) g.FillEllipse(br,q); TextRenderer.DrawText(g,"✓",fx,q,Color.White,TextFormatFlags.HorizontalCenter|TextFormatFlags.VerticalCenter|TextFormatFlags.NoPadding); }
       if(i==sobre||i==Actual){ var q=Cruz(c); using(var br=new SolidBrush(Color.FromArgb(32,27,48))) g.FillEllipse(br,q); TextRenderer.DrawText(g,"×",fx,q,Color.White,TextFormatFlags.HorizontalCenter|TextFormatFlags.VerticalCenter|TextFormatFlags.NoPadding); }
-      TextRenderer.DrawText(g,it.Nombre,fu,new Rectangle(c.X,c.Bottom-t+2,c.Width,t),Color.FromArgb(50,45,70),TextFormatFlags.HorizontalCenter|TextFormatFlags.EndEllipsis|TextFormatFlags.NoPrefix); } }
+      TextRenderer.DrawText(g,it.Nombre,fu,new Rectangle(c.X,c.Bottom-t+2,c.Width,t),i==Actual?Tema.Texto:Tema.Suave,TextFormatFlags.HorizontalCenter|TextFormatFlags.EndEllipsis|TextFormatFlags.NoPrefix); } }
 }
 }
