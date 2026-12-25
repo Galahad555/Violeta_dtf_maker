@@ -1,0 +1,30 @@
+﻿VIOLETA 0.2 - test version
+
+WHAT YOU NEED
+- Windows 10 or 11.
+- CorelDRAW, for steps 1, 3, 4 and 5. Step 2 with loose files and "Check a PDF" work without Corel.
+
+INSTALL
+1. Right-click the .zip > "Extract all". Don't run it from inside the zip.
+2. Double-click "Violeta.exe".
+3. Windows may say it doesn't know the publisher, because the program has no paid signature.
+   Click "More info" > "Run anyway".
+   If your antivirus blocks it, don't turn the antivirus off: report it.
+4. At the bottom left you can create a desktop shortcut.
+5. You can also switch languages there (English / Español).
+To uninstall, delete the folder.
+
+FIRST TEST (use a COPY of a file, not a real job)
+1. Open CorelDRAW normally, not as administrator.
+2. Step 1: "Create the sheet in Corel". A violet page should appear.
+3. Import a logo in Corel and leave it selected.
+4. Step 2: "Get from Corel" > "Remove automatically" > "Send to Corel".
+5. Step 4: enter 5 copies and click "Repeat and arrange the selection".
+6. Step 5: "Check the sheet", then "Export the PDF".
+7. Look at it in "Check a PDF" and import it over violet before sending it.
+
+IF SOMETHING FAILS
+Click "View error log", copy the text and send it along with the button you clicked.
+In Corel, Ctrl+Z undoes what the program did.
+
+The program doesn't use the internet or send files anywhere.

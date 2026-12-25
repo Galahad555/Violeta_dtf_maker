@@ -1,0 +1,30 @@
+﻿VIOLETA 0.2 - versión de prueba
+
+QUÉ NECESITÁS
+- Windows 10 u 11.
+- CorelDRAW, para los pasos 1, 3, 4 y 5. El paso 2 con archivos sueltos y "Revisar un PDF" andan sin Corel.
+
+INSTALAR
+1. Clic derecho en el .zip > "Extraer todo". No lo abras desde adentro del zip.
+2. Doble clic en "Violeta.exe".
+3. Windows puede avisar que no conoce al autor, porque el programa no tiene firma paga.
+   Tocá "Más información" > "Ejecutar de todas formas".
+   Si el antivirus lo bloquea, no lo desactives: avisá.
+4. Abajo a la izquierda podés crear un acceso en el escritorio.
+5. Ahí mismo se cambia el idioma (English / Español).
+Para desinstalarlo, borrá la carpeta.
+
+PRIMERA PRUEBA (con una COPIA de un archivo, no con un trabajo real)
+1. Abrí CorelDRAW normal, no como administrador.
+2. Paso 1: "Crear la plancha en Corel". Tiene que aparecer una hoja violeta.
+3. Importá un logo en Corel y dejalo seleccionado.
+4. Paso 2: "Traer de Corel" > "Quitar fondo automático" > "Mandar a Corel".
+5. Paso 4: poné cantidad 5 y tocá "Repetir y acomodar lo seleccionado".
+6. Paso 5: "Revisar la plancha" y después "Exportar el PDF".
+7. Mirá el PDF en "Revisar un PDF" e importalo sobre violeta antes de mandarlo.
+
+SI ALGO FALLA
+Tocá "Ver registro de errores", copiá el texto y pasámelo junto con qué botón tocaste.
+En Corel, Ctrl+Z deshace lo que hizo el programa.
+
+El programa no usa internet ni manda archivos a ningún lado.

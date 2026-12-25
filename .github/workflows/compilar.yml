@@ -1,0 +1,20 @@
+name: Compilar y probar
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: .\compilar.bat
+        shell: cmd
+      - run: dist\Pruebas.exe .
+        shell: cmd
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Violeta
+          path: |
+            dist/Violeta.exe
+            LEEME.txt
+            README.txt

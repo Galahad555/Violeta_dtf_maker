@@ -1,0 +1,43 @@
+# Violeta
+
+[Español](README.md) · **English**
+
+A Windows program that helps prepare **textile DTF** gang sheets with CorelDRAW, made for people who aren't designers. It's named after the violet background it uses to reveal white boxes and missing parts before printing.
+
+![Violeta](docs/screenshot-en.png)
+
+> **Test version (0.2).** The part that drives CorelDRAW was tested against a simulated Corel, not a real one yet. Try it on a copy of your file first.
+
+## What it does
+
+1. **New sheet:** creates the Corel page with a violet background that isn't exported.
+2. **Prepare image:** removes the background without erasing the same color inside the logo, and makes halftones for dark or light fabric.
+3. **Vectorize:** runs PowerTRACE with simple options.
+4. **Arrange:** repeats designs and places them to use less length.
+5. **Export:** checks the sheet and exports a PDF 1.7, which supports transparency.
+6. **Check a PDF:** warns if the format doesn't support transparency or if images have a white box. Works without Corel.
+
+The program doesn't use the internet. Switch languages at the bottom left.
+
+## Use it
+
+You need Windows 10 or 11 and, for steps 1, 3, 4 and 5, CorelDRAW open. Instructions and a guided test are in [README.txt](README.txt).
+
+## Build it
+
+On Windows, double-click `compilar.bat`: it uses the compiler that ships with the system. On Linux, run `./compilar.sh` with Mono. The program ends up in `dist/`.
+
+Tests: `dist\Pruebas.exe .`
+
+## Adding a language
+
+Texts live in `src/Idioma.cs`, keyed by the Spanish string. The tests fail if any text lacks its English translation.
+
+## To do
+
+- [ ] Test with a real CorelDRAW
+- [ ] Open it from a button inside Corel
+- [ ] Per-shop settings and batch image processing
+- [ ] White and varnish layers for UV DTF
+
+Independent project, not affiliated with Corel. CorelDRAW and PowerTRACE are trademarks of their owners.

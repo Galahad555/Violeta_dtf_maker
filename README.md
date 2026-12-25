@@ -1,0 +1,51 @@
+# Violeta
+
+**Español** · [English](README.en.md)
+
+Programa para Windows que ayuda a preparar planchas de **DTF textil** con CorelDRAW, pensado para gente que no es diseñadora. Se llama así por el fondo violeta que usa para mostrar recuadros blancos y partes que faltan antes de imprimir.
+
+![Violeta](docs/pantalla-es.png)
+
+> **Versión de prueba (0.2).** La parte que maneja CorelDRAW se probó con un Corel simulado, todavía no con uno real. Probalo primero con una copia de tu archivo.
+
+## Qué hace
+
+1. **Nueva plancha:** crea la hoja en Corel con un fondo violeta que no sale en el PDF.
+2. **Preparar imagen:** quita el fondo sin borrar ese mismo color adentro del logo, y hace semitonos para telas oscuras o claras.
+3. **Vectorizar:** usa PowerTRACE con opciones simples.
+4. **Acomodar:** repite diseños y los ubica para gastar menos largo.
+5. **Exportar:** revisa la plancha y saca un PDF 1.7, que admite transparencia.
+6. **Revisar un PDF:** avisa si el formato no admite transparencia o si hay imágenes con recuadro blanco. Funciona sin Corel.
+
+El programa no usa internet. Se cambia de idioma abajo a la izquierda.
+
+## Usarlo
+
+Necesitás Windows 10 u 11 y, para los pasos 1, 3, 4 y 5, CorelDRAW abierto. Las instrucciones y una prueba guiada están en [LEEME.txt](LEEME.txt).
+
+## Compilarlo
+
+En Windows, doble clic en `compilar.bat`: usa el compilador que ya trae el sistema. En Linux, `./compilar.sh` con Mono. El programa queda en `dist/`.
+
+Pruebas: `dist\Pruebas.exe .`
+
+## Código
+
+| Archivo | Qué tiene |
+|---|---|
+| `src/Imagen.cs` | Quitar fondo y semitonos |
+| `src/Corel.cs` | Todo lo que se habla con CorelDRAW |
+| `src/Acomodo.cs` | Ubicar los diseños en la plancha |
+| `src/Pdf.cs` | Revisor de PDF |
+| `src/Idioma.cs` | Traducciones |
+| `src/Ventana.cs` | La interfaz |
+| `tests/` | Pruebas y Corel simulado |
+
+## Qué falta
+
+- [ ] Probar con CorelDRAW real
+- [ ] Abrirlo con un botón desde Corel
+- [ ] Guardar ajustes por taller y procesar varias imágenes juntas
+- [ ] Capas de blanco y barniz para DTF UV
+
+Proyecto independiente, sin relación con Corel. CorelDRAW y PowerTRACE son marcas de sus dueños.
