@@ -1,4 +1,4 @@
-﻿VIOLETA 0.2.2 - versión de prueba
+﻿VIOLETA 0.3 - versión de prueba
 
 QUÉ NECESITÁS
 - Windows 10 u 11.
@@ -26,6 +26,12 @@ PRIMERA PRUEBA (con una COPIA de un archivo, no con un trabajo real)
 5. Paso 4: poné cantidad 5 y tocá "Repetir y acomodar lo seleccionado".
 6. Paso 5: "Revisar la plancha" y después "Exportar el PDF".
 7. Mirá el PDF en "Revisar un PDF" e importalo sobre violeta antes de mandarlo.
+
+VARIAS IMÁGENES A LA VEZ
+1. En el paso 2, "Abrir archivos" y elegí varios con Ctrl o Shift. También podés arrastrarlos, o una carpeta.
+2. Dejá bien una y tocá "Usar estos ajustes en todas".
+3. Revisalas tocando las miniaturas. El ancho se elige en cada una.
+4. "Mandar todas" las pone en Corel debajo de lo que ya haya. El tilde verde marca las que ya están.
 
 SI ALGO FALLA
 Tocá "Ver registro de errores", copiá el texto y pasámelo junto con qué botón tocaste.

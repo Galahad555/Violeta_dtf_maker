@@ -65,11 +65,16 @@ public class Corel {
     Intentar("traer imagen",()=>{ fin((object)d.ExportBitmap(f,cdrPNG,cdrSelection,cdrRGB,px,py,dpi,dpi,1,false,true)); return null; },
       ()=>{ dynamic o=App.CreateStructExportOptions(); o.ImageType=cdrRGB; o.SizeX=px; o.SizeY=py; o.ResolutionX=dpi; o.ResolutionY=dpi; o.AntiAliasingType=1; o.Transparent=true; o.Dithered=false; dynamic p=App.CreateStructPaletteOptions(); fin((object)d.ExportEx(f,cdrPNG,cdrSelection,o,p)); return null; },
       ()=>{ fin((object)d.ExportBitmap(f,cdrPNG,cdrSelection,cdrRGB,px,py,dpi,dpi,1,false,true,true,false,0,(dynamic)Nada,(dynamic)Nada)); return null; }); }
-  public void MandarImagen(Img m,ImagenDeCorel de,bool reemplazar){ var d=Doc();
-    string dir=Path.Combine(Path.GetTempPath(),"Violeta"); Directory.CreateDirectory(dir); string f=Path.Combine(dir,"diseno_"+DateTime.Now.ToString("HHmmss")+".png"); m.GuardarPng(f);
-    EnMm<bool>("imagen preparada",d,(Func<bool>)(()=>{ dynamic pag=d.ActivePage; dynamic capa=CapaDeTrabajo(pag); capa.Activate(); dynamic sh=Importar(capa,f);
+  public object MandarImagen(Img m,ImagenDeCorel de,bool reemplazar,string nombre=null){ var d=Doc();
+    string dir=Path.Combine(Path.GetTempPath(),"Violeta"); Directory.CreateDirectory(dir); string f=Path.Combine(dir,"diseno_"+Guid.NewGuid().ToString("N").Substring(0,12)+".png"); m.GuardarPng(f);
+    return EnMm<object>("imagen preparada",d,(Func<object>)(()=>{ dynamic pag=d.ActivePage; dynamic capa=CapaDeTrabajo(pag); capa.Activate(); dynamic sh=Importar(capa,f); if(nombre!=null) Probar(()=>{sh.Name=nombre;});
       if(de!=null){ sh.SetSize(de.W,de.H); sh.Move(de.X-(double)sh.LeftX,de.Y-(double)sh.BottomY); if(reemplazar) Probar(()=>((dynamic)de.Original).Delete()); }
-      else { sh.SetSize(m.W/m.Dpi*25.4,m.H/m.Dpi*25.4); sh.Move((double)pag.CenterX-((double)sh.LeftX+(double)sh.RightX)/2,(double)pag.CenterY-((double)sh.BottomY+(double)sh.TopY)/2); } return true; })); }
+      else { sh.SetSize(m.W/m.Dpi*25.4,m.H/m.Dpi*25.4); sh.Move((double)pag.CenterX-((double)sh.LeftX+(double)sh.RightX)/2,(double)pag.CenterY-((double)sh.BottomY+(double)sh.TopY)/2); } Probar(()=>File.Delete(f)); return (object)sh; })); }
+  /// Hasta donde llega lo que ya hay en la hoja (null si esta vacia).
+  public double? FondoOcupado(){ var d=Doc(); return EnMm<double?>("revisar",d,(Func<double?>)(()=>{ dynamic pag=d.ActivePage; double? r=null; double x=(double)pag.LeftX,x2=(double)pag.RightX; foreach(dynamic c in Capas(pag)) if(!EsVioleta(c)&&!Especial(c)) foreach(dynamic s in Lista(c.Shapes)) if((double)s.RightX>x&&(double)s.LeftX<x2){ double b=(double)s.BottomY; if(r==null||b<r) r=b; } return r; })); }
+  /// Ubica las recien llegadas debajo de lo que habia, sin moverlo. Devuelve si entraron en la hoja.
+  public bool Ubicar(List<object> nuevas,double? fondo){ var d=Doc(); return EnMm<bool>("acomodar",d,(Func<bool>)(()=>{ dynamic pag=d.ActivePage; var ps=new List<Pieza>(); double an=(double)pag.SizeWidth-10; foreach(dynamic s in nuevas){ ps.Add(new Pieza{W=(double)s.SizeWidth,H=(double)s.SizeHeight,Id=ps.Count}); an=Math.Max(an,(double)s.SizeWidth); }
+    double largo=Acomodo.Calcular(ps,an,10,false),arr=(double)pag.TopY-5; if(fondo.HasValue) arr=Math.Min(arr,fondo.Value-10); foreach(var p in ps){ dynamic s=nuevas[p.Id]; s.Move((double)pag.LeftX+5+p.X-(double)s.LeftX,arr-p.Y-(double)s.TopY); } return arr-largo>=(double)pag.BottomY-.01&&an<=(double)pag.SizeWidth; })); }
 
   // ---- 3. Vectorizar ----
   public void Vectorizar(int tipo,int detalle,int colores,bool sacarFondo){ var d=Doc(); EnMm<bool>("vectorizar",d,(Func<bool>)(()=>{

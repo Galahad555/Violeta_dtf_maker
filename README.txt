@@ -1,4 +1,4 @@
-﻿VIOLETA 0.2.2 - test version
+﻿VIOLETA 0.3 - test version
 
 WHAT YOU NEED
 - Windows 10 or 11.
@@ -26,6 +26,12 @@ FIRST TEST (use a COPY of a file, not a real job)
 5. Step 4: enter 5 copies and click "Repeat and arrange the selection".
 6. Step 5: "Check the sheet", then "Export the PDF".
 7. Look at it in "Check a PDF" and import it over violet before sending it.
+
+SEVERAL IMAGES AT ONCE
+1. In step 2, "Open files" and pick several with Ctrl or Shift. You can also drop them, or a folder.
+2. Get one right and click "Use these settings for all".
+3. Check each one by clicking its thumbnail. The width is set per image.
+4. "Send all" places them in Corel below what is already there. A green tick marks the ones already sent.
 
 IF SOMETHING FAILS
 Click "View error log", copy the text and send it along with the button you clicked.
