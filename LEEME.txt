@@ -11,7 +11,7 @@ INSTALAR
    Tocá "Más información" > "Ejecutar de todas formas".
    Si el antivirus lo bloquea, no lo desactives: avisá.
 4. En "Ajustes" podés crear un acceso en el escritorio.
-5. Ahí mismo se cambian el idioma y el tema (oscuro o claro).
+5. Ahí mismo se cambian el idioma y el tema (claro, oscuro o el de Windows).
 Para desinstalarlo, borrá la carpeta.
 
 PRUEBA RÁPIDA

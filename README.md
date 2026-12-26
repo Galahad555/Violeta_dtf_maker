@@ -18,7 +18,7 @@ Programa para Windows que ayuda a preparar planchas de **DTF textil** con CorelD
 5. **Exportar:** revisa la plancha y saca un PDF 1.7, que admite transparencia. Si hay contornos, los saca en un PDF de corte aparte.
 6. **Revisar un PDF:** avisa si el formato no admite transparencia o si hay imágenes con recuadro blanco. Funciona sin Corel.
 
-Busca versiones nuevas en GitHub al abrir (se puede apagar) y se actualiza con un botón. No manda tus archivos a ningún lado. El idioma y el tema (oscuro o claro) se cambian en Ajustes.
+Busca versiones nuevas en GitHub al abrir (se puede apagar) y se actualiza con un botón. No manda tus archivos a ningún lado. El idioma y el tema (claro, oscuro o el de Windows) se cambian en Ajustes.
 
 ## Usarlo
 

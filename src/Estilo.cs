@@ -4,12 +4,18 @@ namespace Violeta {
 public static class Tema {
   public static bool Oscuro=true; public static float E=1; // E: escala de la pantalla (1 = 96 ppp)
   static Color C(int o,int c){ int v=Oscuro?o:c; return Color.FromArgb(255,(v>>16)&255,(v>>8)&255,v&255); }
-  public static Color Fondo{get{return C(0x1F1830,0xF4F0FA);}} public static Color Menu{get{return C(0x181226,0xE9E2F5);}} public static Color Caja{get{return C(0x2A2140,0xFFFFFF);}} public static Color Alto{get{return C(0x3A2F56,0xECE5F8);}} public static Color Linea{get{return C(0x47396A,0xD5CAE8);}}
+  public static Color Fondo{get{return C(0x1F1830,0xFFFFFF);}} public static Color Menu{get{return C(0x181226,0xF3EFF9);}} public static Color Caja{get{return C(0x2A2140,0xF7F4FC);}} public static Color Alto{get{return C(0x3A2F56,0xE8E0F5);}} public static Color Linea{get{return C(0x47396A,0xD5CAE8);}}
   public static Color Texto{get{return C(0xF5F1FC,0x231A38);}} public static Color Suave{get{return C(0xB9ADD2,0x635879);}} public static Color Vio{get{return C(0x8250F0,0x7038E0);}} public static Color VioClaro{get{return C(0xB794FF,0x7038E0);}} public static Color Tinta{get{return Color.FromArgb(255,214,74);}}
   public static Color Aviso{get{return C(0xFFC46B,0xA04D00);}} public static Color Bien{get{return C(0x6FE0A4,0x0F6E3E);}} public static Color Mal{get{return C(0xFF8D98,0xB3202E);}}
   static string Archivo{get{return Path.Combine(Path.GetDirectoryName(Registro.Ruta),"tema.txt");}}
-  public static void Iniciar(){ try{ using(var g=Graphics.FromHwnd(IntPtr.Zero)) E=Math.Max(1,g.DpiX/96f); }catch{} try{ Oscuro=!(File.Exists(Archivo)&&File.ReadAllText(Archivo).Trim()=="claro"); }catch{} }
-  public static void Poner(bool oscuro){ Oscuro=oscuro; try{ File.WriteAllText(Archivo,oscuro?"oscuro":"claro"); }catch{} }
+  public static void Iniciar(){ try{ using(var g=Graphics.FromHwnd(IntPtr.Zero)) E=Math.Max(1,g.DpiX/96f); }catch{} try{ string t=File.Exists(Archivo)?File.ReadAllText(Archivo).Trim():""; Elegido=t=="claro"?1:t=="oscuro"?2:0; }catch{} Oscuro=Resolver(); }
+  public static int Elegido; // 0 = el de Windows, 1 = claro, 2 = oscuro
+  static bool Resolver(){ return Elegido==0?WindowsOscuro():Elegido==2; }
+  /// El tema que Windows pide para las aplicaciones. Si no lo dice, claro.
+  public static bool WindowsOscuro(){ try{ var v=Microsoft.Win32.Registry.GetValue(@"HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize","AppsUseLightTheme",1); return v is int&&(int)v==0; }catch{ return false; } }
+  /// Vuelve a mirar el tema; devuelve si cambio.
+  public static bool Actualizar(){ bool n=Resolver(); if(n==Oscuro) return false; Oscuro=n; return true; }
+  public static bool Poner(int elegido){ Elegido=elegido; try{ File.WriteAllText(Archivo,elegido==1?"claro":elegido==2?"oscuro":"windows"); }catch{} return Actualizar(); }
   static string famT; /// Bahnschrift viene con Windows 10: tiene aire de rotulo de imprenta. Si falta, Segoe UI.
   public static Font Titulo(float t){ if(famT==null){ famT="Segoe UI"; foreach(var n in new[]{"Bahnschrift SemiBold","Bahnschrift","Segoe UI Semibold"}) try{ using(var f=new FontFamily(n)) if(f.Name==n){ famT=n; break; } }catch{} } return new Font(famT,t,famT.EndsWith("old")?FontStyle.Regular:FontStyle.Bold); }
   public static GraphicsPath Redondo(RectangleF r,float d){ var p=new GraphicsPath(); d=Math.Min(d*2,Math.Min(r.Width,r.Height)); if(d<=0){ p.AddRectangle(r); return p; } p.AddArc(r.X,r.Y,d,d,180,90); p.AddArc(r.Right-d,r.Y,d,d,270,90); p.AddArc(r.Right-d,r.Bottom-d,d,d,0,90); p.AddArc(r.X,r.Bottom-d,d,d,90,90); p.CloseFigure(); return p; }
@@ -51,7 +57,7 @@ class BotonV:Button { public Tipo Tipo; public string Icono; bool sobre,bajo;
 class BotonMenu:Button { public string Icono,Paso=""; bool activo,sobre; public bool Activo{get{return activo;}set{activo=value;Invalidate();}}
   public BotonMenu(){ SetStyle(ControlStyles.UserPaint|ControlStyles.AllPaintingInWmPaint|ControlStyles.OptimizedDoubleBuffer,true); Cursor=Cursors.Hand; }
   protected override void OnMouseEnter(EventArgs e){ sobre=true; base.OnMouseEnter(e); Invalidate(); } protected override void OnMouseLeave(EventArgs e){ sobre=false; base.OnMouseLeave(e); Invalidate(); } protected override void OnPaintBackground(PaintEventArgs e){ }
-  protected override void OnPaint(PaintEventArgs e){ var g=e.Graphics; var d=Tema.Detras(this); g.Clear(d); Tema.Preparar(g); float E=Tema.E; if(activo||sobre) Tema.Llenar(g,new RectangleF(0,0,Width,Height),8*E,activo?(Tema.Oscuro?Tema.Alto:Tema.Caja):Tema.Mezcla(d,Tema.Alto,.5f)); if(Focused&&ShowFocusCues) Tema.Borde(g,new RectangleF(0,0,Width,Height),8*E,Tema.VioClaro,2*E);
+  protected override void OnPaint(PaintEventArgs e){ var g=e.Graphics; var d=Tema.Detras(this); g.Clear(d); Tema.Preparar(g); float E=Tema.E; if(activo||sobre) Tema.Llenar(g,new RectangleF(0,0,Width,Height),8*E,activo?(Tema.Oscuro?Tema.Alto:Color.White):Tema.Mezcla(d,Tema.Alto,.5f)); if(Focused&&ShowFocusCues) Tema.Borde(g,new RectangleF(0,0,Width,Height),8*E,Tema.VioClaro,2*E);
     var t=activo?Tema.Texto:Tema.Suave; if(!Enabled) t=Tema.Mezcla(t,d,.5f); float l=19*E; Tema.Icono(g,Icono,new RectangleF(12*E,(Height-l)/2,l,l),activo?Tema.VioClaro:t); TextRenderer.DrawText(g,Text,Font,new Rectangle((int)(42*E),0,Width-(int)(66*E),Height),t,TextFormatFlags.VerticalCenter|TextFormatFlags.Left|TextFormatFlags.EndEllipsis); if(Paso!="") TextRenderer.DrawText(g,Paso,Font,new Rectangle(Width-(int)(30*E),0,(int)(20*E),Height),Tema.Mezcla(d,Tema.Suave,.6f),TextFormatFlags.VerticalCenter|TextFormatFlags.Right|TextFormatFlags.NoPadding); } }
 /// Llave de encendido con su texto.
 class Interruptor:CheckBox { public Interruptor(){ SetStyle(ControlStyles.UserPaint|ControlStyles.AllPaintingInWmPaint|ControlStyles.OptimizedDoubleBuffer,true); AutoSize=true; Cursor=Cursors.Hand; }

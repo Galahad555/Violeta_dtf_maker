@@ -11,7 +11,7 @@ INSTALL
    Click "More info" > "Run anyway".
    If your antivirus blocks it, don't turn the antivirus off: report it.
 4. In "Settings" you can create a desktop shortcut.
-5. You can also change the language and theme there (dark or light).
+5. You can also change the language and theme there (light, dark or same as Windows).
 To uninstall, delete the folder.
 
 QUICK TEST

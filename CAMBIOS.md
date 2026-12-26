@@ -2,6 +2,12 @@
 
 El programa muestra las líneas `es:` y `en:` de cada versión al ofrecer la actualización.
 
+## 0.8
+- es: Violeta usa el tema de Windows, claro u oscuro. En Ajustes podés dejar uno fijo.
+- es: El tema claro ahora es más blanco.
+- en: Violeta follows the Windows theme, light or dark. You can pin one in Settings.
+- en: The light theme is now whiter.
+
 ## 0.7
 - es: Diseño nuevo, con tema oscuro y claro.
 - es: Las actualizaciones muestran qué trae cada versión, y se instalan y reinician solas.
