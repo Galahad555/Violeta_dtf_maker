@@ -2,6 +2,14 @@
 
 El programa muestra las líneas `es:` y `en:` de cada versión al ofrecer la actualización.
 
+## 0.9
+- es: Arreglado: en ventanas chicas no se llegaba a la opción de corte para TPU ni a los botones de abajo.
+- es: Al preparar imágenes, las opciones son secciones que se abren y cierran, con un resumen a la vista.
+- es: Las páginas se adaptan al tamaño de la ventana, y el menú se achica si hay poco lugar.
+- en: Fixed: in small windows, the TPU cut option and the bottom buttons could not be reached.
+- en: When preparing images, options are sections that open and close, with a visible summary.
+- en: Pages adapt to the window size, and the menu shrinks when space is tight.
+
 ## 0.8
 - es: Violeta usa el tema de Windows, claro u oscuro. En Ajustes podés dejar uno fijo.
 - es: El tema claro ahora es más blanco.
